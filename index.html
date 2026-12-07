@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600;700&display=swap">
 <style>
-/* Layout: sticky brand bar with a scrollable section nav, one view at a time, cards on a calm slate ground. */
 :root{
   --bg:#eceff4; --panel:#ffffff; --panel2:#e3e8f0; --fg:#141a26; --muted:#5b667c; --line:#d3dae5;
   --accent:#e8452a; --accent-fg:#ffffff; --ok:#1f9d63; --warn:#b97c00; --bad:#d23a3a;
@@ -34,8 +33,6 @@ a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
-
-/* header */
 header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:16px;padding-block:12px}
 .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1.1}
@@ -48,7 +45,6 @@ nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thi
 nav a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:7px 12px;border-radius:8px;color:var(--muted)}
 nav a:hover{background:var(--panel2);color:var(--fg)}
 nav a[aria-current="page"]{background:var(--accent);color:var(--accent-fg)}
-
 main{padding-block:22px 60px}
 .view[hidden]{display:none}
 h2{font:700 24px/1.2 var(--display);margin:0 0 4px;letter-spacing:.01em;text-wrap:balance}
@@ -60,8 +56,6 @@ h3{font-size:15px;margin:0 0 10px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .muted{color:var(--muted)}
 .small{font-size:13px}
-
-/* controls */
 .btn{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:500}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
@@ -71,8 +65,6 @@ input[type=text],input[type=number],input[type=date],input[type=url],input[type=
   width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
 textarea{resize:vertical;min-height:90px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0;flex:1 1 140px}
-
-/* home */
 .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
 .hero h2{font-size:clamp(26px,5vw,40px)}
 #clock{font:700 clamp(30px,6vw,52px)/1 var(--display);font-variant-numeric:tabular-nums}
@@ -83,8 +75,6 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu
 .mono{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg);font:700 13px var(--display)}
 .tile b{display:block;font-size:15px}
 .tile span.d{font-size:13px;color:var(--muted)}
-
-/* TV */
 .tv{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}
 .player{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
 .player video{width:100%;height:100%;display:block;background:#000}
@@ -102,8 +92,6 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu
 .ch .st{flex:none;color:var(--muted);font-size:18px;line-height:1;padding:2px 4px}
 .ch .st.on{color:var(--warn)}
 @media (max-width:900px){.tv{grid-template-columns:1fr}}
-
-/* AI */
 .chat{display:flex;flex-direction:column;height:min(66vh,620px)}
 #msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
 .m{max-width:88%;padding:10px 13px;border-radius:12px;white-space:normal;overflow-wrap:anywhere}
@@ -119,8 +107,6 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu
 .pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--panel2)}
 .pill.on{background:var(--ok);color:#06180f}
 progress{width:100%;height:8px;accent-color:var(--accent)}
-
-/* calc */
 #calcIn{font:600 22px var(--mono);text-align:right}
 .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
 .keys button{padding:12px 0;font-size:16px}
@@ -128,8 +114,6 @@ progress{width:100%;height:8px;accent-color:var(--accent)}
 .hist{display:flex;flex-direction:column;gap:4px;max-height:360px;overflow:auto}
 .hist button{text-align:left;background:transparent;border:0;border-radius:6px;padding:6px 8px;cursor:pointer;font:13px var(--mono)}
 .hist button:hover{background:var(--panel2)}
-
-/* notes / tasks */
 .notes{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
 .nlist{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto;margin-top:10px}
 .nlist button{text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer}
@@ -147,13 +131,9 @@ progress{width:100%;height:8px;accent-color:var(--accent)}
 .due.late{color:var(--bad);font-weight:600}
 .x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;padding:2px 6px}
 .x:hover{color:var(--bad)}
-
-/* focus */
 #timeBig{font:700 clamp(54px,14vw,110px)/1 var(--display);font-variant-numeric:tabular-nums;text-align:center;margin:10px 0}
 .seg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .seg .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-
-/* weather / money */
 .big{font:700 44px/1 var(--display)}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:14px}
 .day{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:13px}
@@ -168,8 +148,6 @@ td.r,th.r{text-align:right}
 .stat div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
 .stat b{display:block;font:700 22px var(--display)}
 .pw{font:600 18px var(--mono);overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
-
-/* movies */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .tabs .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .posters{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:14px}
@@ -193,7 +171,6 @@ td.r,th.r{text-align:right}
 .wrow .tx{flex:1;min-width:0}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 a.btn{text-decoration:none;display:inline-block}
-/* trainer */
 .trq{font:700 clamp(40px,10vw,64px)/1.1 var(--display);text-align:center;margin:18px 0 10px;font-variant-numeric:tabular-nums}
 .trfb{min-height:26px;text-align:center;font-weight:600}
 .trfb.ok{color:var(--ok)}.trfb.no{color:var(--bad)}
@@ -215,7 +192,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
 
 <main class="wrap">
 
-<!-- ГЛАВНАЯ -->
 <section class="view" id="v-home">
   <div class="hero">
     <div><h2 id="hello">Привет!</h2><p class="lead" style="margin:6px 0 0">Эфиры, ИИ для учёбы и полезные штуки в одном месте.</p></div>
@@ -224,7 +200,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   <div class="tiles" id="tiles"></div>
 </section>
 
-<!-- ТВ -->
 <section class="view" id="v-tv" hidden>
   <h2>Эфиры ТВ</h2>
   <p class="lead">Каналы берутся из открытого каталога iptv-org (JSON). Часть эфиров работает не везде: у каких-то есть гео-ограничения, какие-то периодически отключаются.</p>
@@ -259,7 +234,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
-<!-- ИИ -->
 <section class="view" id="v-ai" hidden>
   <h2>ИИ-помощник</h2>
   <p class="lead">Без API-ключей. Примеры и уравнения решаются точным решателем с шагами, определения ищутся в Википедии. Для объяснений, сочинений и задач можно включить нейросеть, которая работает прямо у тебя в браузере.</p>
@@ -303,7 +277,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
-<!-- КАЛЬКУЛЯТОР -->
 <section class="view" id="v-calc" hidden>
   <h2>Калькулятор</h2>
   <p class="lead">Печатай выражение целиком. Понимает скобки, степени, корни, проценты, градусы и тригонометрию.</p>
@@ -317,7 +290,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
-<!-- ЗАМЕТКИ -->
 <section class="view" id="v-notes" hidden>
   <h2>Заметки</h2>
   <p class="lead">Сохраняются в этом браузере и пишутся автоматически.</p>
@@ -327,7 +299,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
-<!-- ДЗ -->
 <section class="view" id="v-tasks" hidden>
   <h2>Дела и домашка</h2>
   <p class="lead">Задачи со сроком и предметом. Просроченные подсвечиваются.</p>
@@ -342,7 +313,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   <div class="card" style="margin-top:14px"><div id="taskList"></div><div class="row small muted" style="justify-content:space-between;margin-top:8px"><span id="taskCount"></span><button class="btn" id="taskClean" type="button">Убрать выполненные</button></div></div>
 </section>
 
-<!-- ФОКУС -->
 <section class="view" id="v-focus" hidden>
   <h2>Фокус-таймер</h2>
   <p class="lead">Метод помодоро: работаешь без отвлечений, потом короткий перерыв. По окончании звучит сигнал.</p>
@@ -358,7 +328,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
-<!-- ПОГОДА -->
 <section class="view" id="v-weather" hidden>
   <h2>Погода</h2>
   <p class="lead">Данные Open-Meteo. Введи город и получи прогноз на пять дней.</p>
@@ -368,7 +337,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
-<!-- ВАЛЮТЫ -->
 <section class="view" id="v-money" hidden>
   <h2>Курсы валют</h2>
   <p class="lead">Официальные курсы Банка России и конвертер.</p>
@@ -383,7 +351,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
-<!-- ПЕРЕВОДЧИК -->
 <section class="view" id="v-translate" hidden>
   <h2>Переводчик</h2>
   <p class="lead">Короткие тексты и слова. Работает через сервис MyMemory без ключа, у него есть дневной лимит.</p>
@@ -397,7 +364,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
-<!-- ЕДИНИЦЫ -->
 <section class="view" id="v-units" hidden>
   <h2>Конвертер величин</h2>
   <p class="lead">Длина, масса, температура, объём, скорость, площадь, время и данные.</p>
@@ -408,7 +374,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
-<!-- ИНСТРУМЕНТЫ -->
 <section class="view" id="v-tools" hidden>
   <h2>Мелочи</h2>
   <p class="lead">Пароли, случайные числа и счётчик текста.</p>
@@ -440,8 +405,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
-
-<!-- КИНО И СЕРИАЛЫ -->
 <section class="view" id="v-movies" hidden>
   <h2>Кино и сериалы</h2>
   <p class="lead">Найди сериал: описание, рейтинг, список серий с отметками просмотра и ссылки на официальные площадки. Свободные фильмы из Internet Archive смотрятся прямо здесь.</p>
@@ -464,7 +427,6 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   <div id="mv-l" hidden><div class="card" id="mvList"></div></div>
 </section>
 
-<!-- ТРЕНАЖЁР -->
 <section class="view" id="v-trainer" hidden>
   <h2>Тренажёр счёта</h2>
   <p class="lead">Десять примеров на скорость. Считай в уме и вводи ответ, Enter отправляет.</p>
@@ -500,7 +462,6 @@ function copyText(t,btn){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}
 }
 
-/* ================= тема ================= */
 (function(){
   var saved=store.get('theme',null);if(saved)document.documentElement.setAttribute('data-theme',saved);
   $('#themeBtn').addEventListener('click',function(){
@@ -510,7 +471,6 @@ function copyText(t,btn){
   });
 })();
 
-/* ================= разделы и роутер ================= */
 var META=[
   ['home','ГЛ','Главная',''],
   ['tv','ТВ','Эфиры ТВ','Каналы онлайн через плеер'],
@@ -546,7 +506,6 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 
-/* ================= главная ================= */
 function tickClock(){
   var d=new Date(),h=d.getHours();
   $('#clock').textContent=('0'+h).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
@@ -555,7 +514,6 @@ function tickClock(){
 }
 tickClock();setInterval(tickClock,15000);
 
-/* ================= ТВ ================= */
 var CATS={general:'Общие',news:'Новости',sports:'Спорт',movies:'Кино',series:'Сериалы',music:'Музыка',kids:'Детям',animation:'Мультфильмы',documentary:'Документальные',entertainment:'Развлечения',family:'Семейные',education:'Образование',comedy:'Комедия',culture:'Культура',lifestyle:'Стиль жизни',religious:'Религия',science:'Наука',travel:'Путешествия',weather:'Погода',business:'Бизнес',cooking:'Кулинария',outdoor:'Природа',shop:'Шопинг',relax:'Релакс',auto:'Авто',classic:'Классика',legislative:'Парламент',public:'Общественные',interactive:'Интерактив',undefined:'Прочее'};
 var TV={items:[],countries:{},list:[],cur:null,hls:null,timer:0,favs:store.get('favs',[]),shown:150,loaded:false};
 function tvMsg(t){var m=$('#tvMsg');if(t){m.textContent=t;m.hidden=false}else m.hidden=true}
@@ -671,7 +629,6 @@ function playItem(item,i){
   }else{clearTimeout(TV.timer);tvMsg('Этот браузер не умеет воспроизводить HLS. Попробуй Chrome, Edge или Safari.')}
 }
 
-/* ================= математика ================= */
 var FN={sqrt:Math.sqrt,cbrt:Math.cbrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,tg:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,arctg:Math.atan,ln:Math.log,log:Math.log10,lg:Math.log10,abs:Math.abs,exp:Math.exp,floor:Math.floor,ceil:Math.ceil,round:Math.round};
 var CONST={pi:Math.PI,'π':Math.PI,e:Math.E};
 function normMath(s){
@@ -771,7 +728,6 @@ function evalExpression(str){
   if(vars.length)throw new Error('есть неизвестные');
   return f({});
 }
-function sup(n){return n}
 function solveEquation(str){
   var s=normMath(str),parts=s.split('=');
   if(parts.length!==2||!parts[0].trim()||!parts[1].trim())throw new Error('уравнение');
@@ -839,7 +795,6 @@ function localMath(text){
   }catch(e){return null}
 }
 
-/* ================= ИИ ================= */
 var AI={engine:null,busy:false,hist:store.get('chat',[]),llm:[]};
 function aiFormat(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}
 function aiAdd(role,text,html){
@@ -926,7 +881,6 @@ inits.ai=function(){
   $('#aiClear').addEventListener('click',function(){AI.hist=[];AI.llm=[];aiSave();$('#msgs').innerHTML='';aiAdd('bot','Чат очищен. О чём поговорим?')});
 };
 
-/* ================= калькулятор ================= */
 inits.calc=function(){
   var hist=store.get('calc',[]),inp=$('#calcIn'),out=$('#calcOut');
   var keys=['(',')','^','sqrt(','C','7','8','9','/','⌫','4','5','6','*','%','1','2','3','-','π','0','.','sin(','+','='];
@@ -955,7 +909,6 @@ inits.calc=function(){
   renderHist();
 };
 
-/* ================= заметки ================= */
 inits.notes=function(){
   var notes=store.get('notes',[]),cur=null;
   var ta=$('#noteText');
@@ -974,7 +927,6 @@ inits.notes=function(){
   open(notes.length?notes.slice().sort(function(a,b){return b.ts-a.ts})[0]:null);
 };
 
-/* ================= дела ================= */
 inits.tasks=function(){
   var tasks=store.get('tasks',[]);
   function save(){store.set('tasks',tasks)}
@@ -999,7 +951,6 @@ inits.tasks=function(){
   render();
 };
 
-/* ================= фокус ================= */
 inits.focus=function(){
   var mins=25,left=25*60,end=0,run=false,iv=0,day=new Date().toDateString();
   var cnt=store.get('focus',{d:day,n:0});if(cnt.d!==day)cnt={d:day,n:0};
@@ -1024,7 +975,6 @@ inits.focus=function(){
   show();
 };
 
-/* ================= погода ================= */
 var WMO=function(c){
   if(c===0)return 'Ясно';if(c===1)return 'Почти ясно';if(c===2)return 'Переменная облачность';if(c===3)return 'Пасмурно';
   if(c===45||c===48)return 'Туман';if(c>=51&&c<=57)return 'Морось';if(c>=61&&c<=67)return 'Дождь';
@@ -1048,7 +998,6 @@ inits.weather=function(){
   showWeather(city);
 };
 
-/* ================= валюты ================= */
 inits.money=function(){
   var R={RUB:{v:1,n:'Российский рубль',p:1}};
   fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function(r){return r.json()}).then(function(j){
@@ -1064,7 +1013,6 @@ inits.money=function(){
   }).catch(function(){$('#mDate').textContent='Не удалось загрузить курсы. Проверь интернет.'});
 };
 
-/* ================= переводчик ================= */
 inits.translate=function(){
   var L=[['ru','Русский'],['en','Английский'],['de','Немецкий'],['fr','Французский'],['es','Испанский'],['it','Итальянский'],['tr','Турецкий'],['uk','Украинский'],['zh','Китайский'],['ja','Японский']];
   var opt=L.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join('');
@@ -1078,7 +1026,6 @@ inits.translate=function(){
   $('#tCopy').addEventListener('click',function(){copyText($('#tOut').textContent,this)});
 };
 
-/* ================= единицы ================= */
 inits.units=function(){
   var U={
     'Длина':{b:'м',u:{'мм':.001,'см':.01,'м':1,'км':1000,'дюйм':.0254,'фут':.3048,'миля':1609.344}},
@@ -1104,7 +1051,6 @@ inits.units=function(){
   fill();
 };
 
-/* ================= мелочи ================= */
 inits.tools=function(){
   function rnd(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
   function gen(){
@@ -1136,8 +1082,6 @@ inits.tools=function(){
   });
 };
 
-
-/* ================= кино и сериалы ================= */
 inits.movies=function(){
   var wl=store.get('watch',{}),cur=null,openS={},freeLoaded=false;
   var ST={want:'Хочу посмотреть',now:'Смотрю',done:'Посмотрел'};
@@ -1151,8 +1095,6 @@ inits.movies=function(){
     if(n==='f'&&!freeLoaded){freeLoaded=true;freeSearch('')}
   }
   $('#mTabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b)tab(b.dataset.t)});
-
-  /* сериалы */
   async function sSearch(q){
     var box=$('#mvRes');box.innerHTML='<div class="muted">Ищу…</div>';$('#mvDet').hidden=true;
     try{
@@ -1219,8 +1161,6 @@ inits.movies=function(){
   $('#mvDet').addEventListener('toggle',function(e){var d=e.target;if(d.dataset&&d.dataset.s)openS[d.dataset.s]=d.open},true);
   $('#mvForm').addEventListener('submit',function(e){e.preventDefault();sSearch($('#mvQ').value.trim())});
   $('#mvRes').addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b)openShow(b.dataset.id)});
-
-  /* свободное кино */
   async function freeSearch(q){
     var box=$('#mvFree');box.innerHTML='<div class="muted">Ищу…</div>';
     var query=q?'title:('+q.replace(/[()"]/g,' ')+') AND mediatype:(movies)':'collection:(feature_films) AND mediatype:(movies)';
@@ -1239,8 +1179,6 @@ inits.movies=function(){
     $('#mvFrameT').textContent=b.dataset.ft;$('#mvFrameL').href='https://archive.org/details/'+encodeURIComponent(b.dataset.fid);
     $('#mvPlayer').scrollIntoView({behavior:'smooth',block:'start'});
   });
-
-  /* мой список */
   function renderList(){
     var ids=Object.keys(wl),box=$('#mvList');
     if(!ids.length){box.innerHTML='<div class="muted">Список пуст. Открой сериал и выбери статус.</div>';return}
@@ -1261,7 +1199,6 @@ inits.movies=function(){
   });
 };
 
-/* ================= тренажёр счёта ================= */
 inits.trainer=function(){
   var N=10,st=null,best=store.get('trBest',{});
   function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
@@ -1305,5 +1242,159 @@ inits.trainer=function(){
 route();
 })();
 </script>
+<script>
+(function(){
+var SECTIONS="\n\n<section class=\"view\" id=\"v-films\" hidden>\n  <h2>Поиск фильмов</h2>\n  <p class=\"lead\">Ищи любой фильм по названию, актёру или режиссёру: постер, год, жанр, описание, трейлер и ссылки, где смотреть.</p>\n  <form id=\"fForm\" class=\"row\"><input class=\"grow\" type=\"search\" id=\"fQ\" placeholder=\"Например: Интерстеллар\" required aria-label=\"Название фильма\"><button class=\"btn primary\" type=\"submit\">Найти</button></form>\n  <div class=\"card\" id=\"fDet\" hidden style=\"margin-top:14px\"></div>\n  <div class=\"posters\" id=\"fRes\"></div>\n  <div class=\"card\" style=\"margin-top:16px\"><b>Хочу посмотреть</b><div id=\"fList\"></div></div>\n</section>\n\n<section class=\"view\" id=\"v-wiki\" hidden>\n  <h2>Энциклопедия</h2>\n  <p class=\"lead\">Короткие статьи из Википедии: введи тему и получи выжимку с картинкой.</p>\n  <form id=\"kwForm\" class=\"row\"><input class=\"grow\" type=\"search\" id=\"kwQ\" placeholder=\"Чёрные дыры\" required aria-label=\"Тема\"><button class=\"btn primary\" type=\"submit\">Искать</button><button class=\"btn\" id=\"kwRnd\" type=\"button\">Случайная статья</button></form>\n  <div class=\"card\" id=\"kwOut\" style=\"margin-top:14px\" hidden></div>\n</section>\n\n<section class=\"view\" id=\"v-schedule\" hidden>\n  <h2>Что выходит сегодня</h2>\n  <p class=\"lead\">Расписание серий по дням: выбери страну и дату.</p>\n  <div class=\"row\"><select id=\"sCountry\" style=\"max-width:200px\"><option value=\"US\">США</option><option value=\"GB\">Великобритания</option><option value=\"CA\">Канада</option><option value=\"AU\">Австралия</option><option value=\"JP\">Япония</option></select><input type=\"date\" id=\"sDate\" style=\"max-width:180px\"></div>\n  <div class=\"card\" id=\"sOut\" style=\"margin-top:14px\"></div>\n</section>\n\n<section class=\"view\" id=\"v-count\" hidden>\n  <h2>Обратный отсчёт</h2>\n  <p class=\"lead\">Дни до экзамена, каникул, дня рождения или премьеры.</p>\n  <form id=\"cForm\" class=\"card row\"><input class=\"grow\" type=\"text\" id=\"cName\" placeholder=\"Название события\" required aria-label=\"Название\"><input type=\"date\" id=\"cDate\" required style=\"max-width:180px\" aria-label=\"Дата\"><button class=\"btn primary\" type=\"submit\">Добавить</button></form>\n  <div class=\"card\" id=\"cList\"></div>\n</section>\n\n<section class=\"view\" id=\"v-habits\" hidden>\n  <h2>Привычки</h2>\n  <p class=\"lead\">Отмечай выполнение каждый день и копи серию подряд.</p>\n  <form id=\"hForm\" class=\"card row\"><input class=\"grow\" type=\"text\" id=\"hName\" placeholder=\"Например: 20 минут английского\" required aria-label=\"Привычка\"><button class=\"btn primary\" type=\"submit\">Добавить</button></form>\n  <div class=\"card\" id=\"hList\"></div>\n</section>\n\n<section class=\"view\" id=\"v-random\" hidden>\n  <h2>Что выбрать?</h2>\n  <p class=\"lead\">Не можешь решить, какой фильм смотреть или что на обед? Впиши варианты по одному в строке.</p>\n  <div class=\"card\"><textarea id=\"pIn\" rows=\"6\" placeholder=\"Матрица&#10;Начало&#10;Интерстеллар\"></textarea><div class=\"row\" style=\"margin-top:10px\"><button class=\"btn primary\" id=\"pGo\" type=\"button\">Выбрать за меня</button><button class=\"btn\" id=\"pSh\" type=\"button\">Перемешать</button></div><div class=\"big\" id=\"pOut\" style=\"margin-top:14px;overflow-wrap:anywhere\"></div></div>\n</section>\n\n";
+var CSS=".grow{flex:1 1 240px}.item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item .tx{flex:1;min-width:0;overflow-wrap:anywhere}.dots{display:flex;gap:4px;flex-wrap:wrap}.dot{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:10px;color:var(--muted)}.dot.on{background:var(--ok);border-color:var(--ok);color:#06180f}";
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var store={get:function(k,d){try{var v=localStorage.getItem('kkp_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem('kkp_'+k,JSON.stringify(v))}catch(e){}}};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function getJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function secure(u){return String(u||'').replace(/^http:/,'https:')}
+
+var META=[['films','Фильмы','Ф+','Поиск, трейлеры, список'],['wiki','Энциклопедия','Эн','Статьи Википедии'],['schedule','Сегодня в ТВ','ТВ+','Расписание серий'],['count','Отсчёт','⏳','Дни до события'],['habits','Привычки','✓','Серия подряд'],['random','Что выбрать?','?','Жребий и перемешивание']];
+var inits={},done={};
+var main=document.querySelector('main');main.insertAdjacentHTML('beforeend',SECTIONS);
+var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+META.forEach(function(m){
+  var a=document.createElement('a');a.href='#'+m[0];a.textContent=m[1];a.dataset.view=m[0];$('#nav').appendChild(a);
+  var tl=document.createElement('a');tl.className='tile';tl.href='#'+m[0];
+  tl.innerHTML='<span class="mono">'+esc(m[2])+'</span><span><b>'+esc(m[1])+'</b><span class="d">'+esc(m[3])+'</span></span>';$('#tiles').appendChild(tl);
+});
+function route(){
+  var v=location.hash.slice(1);if(!META.some(function(m){return m[0]===v}))return;
+  $$('.view').forEach(function(s){s.hidden=s.id!=='v-'+v});
+  $$('#nav a').forEach(function(a){a.setAttribute('aria-current',a.dataset.view===v?'page':'false')});
+  if(!done[v]){done[v]=1;inits[v]()}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ---- фильмы (iTunes Search, без ключа) ---- */
+inits.films=function(){
+  var wl=store.get('wl',[]),last={};
+  function renderWl(){
+    $('#fList').innerHTML=wl.length?wl.map(function(f){return '<div class="item"><div class="tx"><b>'+esc(f.name)+'</b> <span class="muted small">'+esc(f.year)+'</span></div><button class="x" data-rm="'+esc(f.id)+'" aria-label="Убрать">×</button></div>'}).join(''):'<div class="muted small" style="padding-top:8px">Пока пусто. Открой фильм и нажми «В список».</div>';
+  }
+  function art(u){return secure(u).replace(/100x100bb/,'400x400bb')}
+  function search(q){
+    var box=$('#fRes');box.innerHTML='<div class="muted">Ищу…</div>';$('#fDet').hidden=true;
+    getJSON('https://itunes.apple.com/search?media=movie&entity=movie&limit=24&country=RU&lang=ru_ru&term='+encodeURIComponent(q)).then(function(j){
+      last={};
+      if(!j.results.length){box.innerHTML='<div class="muted">Ничего не нашлось. Попробуй другое название или английское.</div>';return}
+      box.innerHTML=j.results.map(function(m){var id=String(m.trackId);last[id]=m;
+        return '<button class="poster" type="button" data-id="'+id+'"><img loading="lazy" alt="" src="'+esc(art(m.artworkUrl100))+'"><div class="t"><b>'+esc(m.trackName)+'</b><span class="muted">'+esc((m.releaseDate||'').slice(0,4))+' · '+esc(m.primaryGenreName||'')+'</span></div></button>'}).join('');
+    }).catch(function(){box.innerHTML='<div class="muted">Поиск сейчас недоступен. Проверь интернет.</div>'});
+  }
+  function open(id){
+    var m=last[id];if(!m)return;var d=$('#fDet'),y=(m.releaseDate||'').slice(0,4),has=wl.some(function(f){return f.id===id});
+    d.hidden=false;
+    d.innerHTML='<div class="detail"><img alt="" src="'+esc(art(m.artworkUrl100))+'"><div><h3 style="font-size:22px;margin:0 0 4px">'+esc(m.trackName)+'</h3>'+
+      '<div class="muted small">'+[y,m.primaryGenreName,m.contentAdvisoryRating,m.trackTimeMillis?Math.round(m.trackTimeMillis/60000)+' мин':'',m.artistName&&'Режиссёр: '+m.artistName].filter(Boolean).map(esc).join(' · ')+'</div>'+
+      '<p>'+esc(m.longDescription||m.shortDescription||'Описания нет.')+'</p>'+
+      (m.previewUrl?'<video controls playsinline preload="none" src="'+esc(secure(m.previewUrl))+'" style="width:100%;max-width:520px;border-radius:10px;background:#000"></video>':'')+
+      '<div class="row" style="margin-top:10px"><button class="btn primary" id="fAdd" data-id="'+esc(id)+'" type="button">'+(has?'Уже в списке':'В список')+'</button>'+
+      '<a class="btn" target="_blank" rel="noopener" href="https://www.kinopoisk.ru/index.php?kp_query='+encodeURIComponent(m.trackName)+'">Кинопоиск</a>'+
+      '<a class="btn" target="_blank" rel="noopener" href="https://ru.wikipedia.org/w/index.php?search='+encodeURIComponent(m.trackName+' фильм')+'">Википедия</a>'+
+      '<a class="btn" target="_blank" rel="noopener" href="https://www.justwatch.com/ru/поиск?q='+encodeURIComponent(m.trackName)+'">Где смотреть</a></div></div></div>';
+    d.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('#fForm').addEventListener('submit',function(e){e.preventDefault();search($('#fQ').value.trim())});
+  $('#fRes').addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
+  $('#fDet').addEventListener('click',function(e){
+    var b=e.target.closest('#fAdd');if(!b||wl.some(function(f){return f.id===b.dataset.id}))return;
+    var m=last[b.dataset.id];wl.push({id:b.dataset.id,name:m.trackName,year:(m.releaseDate||'').slice(0,4)});store.set('wl',wl);b.textContent='Уже в списке';renderWl();
+  });
+  $('#fList').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b){wl=wl.filter(function(f){return f.id!==b.dataset.rm});store.set('wl',wl);renderWl()}});
+  renderWl();
+};
+
+/* ---- энциклопедия ---- */
+inits.wiki=function(){
+  function show(p){
+    var o=$('#kwOut');o.hidden=false;
+    o.innerHTML=(p.thumbnail?'<img alt="" src="'+esc(secure(p.thumbnail.source))+'" style="float:right;max-width:140px;margin:0 0 8px 12px;border-radius:8px">':'')+
+      '<h3 style="margin:0 0 6px;font-size:20px">'+esc(p.title)+'</h3><div class="muted small">'+esc(p.description||'')+'</div><p>'+esc(p.extract||'Текста нет.')+'</p>'+
+      '<a class="btn" target="_blank" rel="noopener" href="'+esc(p.content_urls&&p.content_urls.desktop?p.content_urls.desktop.page:'#')+'">Читать полностью</a>';
+  }
+  function load(t){return getJSON('https://ru.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t)).then(show)}
+  $('#kwForm').addEventListener('submit',function(e){
+    e.preventDefault();var q=$('#kwQ').value.trim();$('#kwOut').hidden=false;$('#kwOut').textContent='Ищу…';
+    getJSON('https://ru.wikipedia.org/w/api.php?action=opensearch&format=json&origin=*&limit=1&search='+encodeURIComponent(q)).then(function(j){
+      if(!j[1].length)throw new Error('none');return load(j[1][0])
+    }).catch(function(){$('#kwOut').textContent='Ничего не нашлось. Попробуй другой запрос.'});
+  });
+  $('#kwRnd').addEventListener('click',function(){
+    $('#kwOut').hidden=false;$('#kwOut').textContent='Ищу…';
+    getJSON('https://ru.wikipedia.org/api/rest_v1/page/random/summary').then(show).catch(function(){$('#kwOut').textContent='Не удалось загрузить.'});
+  });
+};
+
+/* ---- расписание (TVmaze) ---- */
+inits.schedule=function(){
+  var d=new Date(),iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);$('#sDate').value=iso;
+  function load(){
+    var o=$('#sOut');o.textContent='Загружаю…';
+    getJSON('https://api.tvmaze.com/schedule?country='+$('#sCountry').value+'&date='+$('#sDate').value).then(function(a){
+      a=a.filter(function(x){return x.show&&x.airtime}).slice(0,60);
+      o.innerHTML=a.length?a.map(function(x){return '<div class="item"><span class="muted small" style="min-width:46px">'+esc(x.airtime)+'</span><div class="tx"><b>'+esc(x.show.name)+'</b> <span class="muted small">'+esc((x.show.network&&x.show.network.name)||'')+' · с'+esc(x.season)+'е'+esc(x.number||'')+' '+esc(x.name||'')+'</span></div></div>'}).join(''):'На эту дату ничего не найдено.';
+    }).catch(function(){o.textContent='Расписание недоступно. Проверь интернет.'});
+  }
+  $('#sCountry').addEventListener('change',load);$('#sDate').addEventListener('change',load);load();
+};
+
+/* ---- отсчёт ---- */
+inits.count=function(){
+  var ev=store.get('ev',[]);
+  function days(s){var t=new Date(s+'T00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
+  function plural(n){var a=Math.abs(n)%100,b=a%10;return a>10&&a<20?'дней':b===1?'день':b>1&&b<5?'дня':'дней'}
+  function render(){
+    var s=ev.slice().sort(function(a,b){return a.d<b.d?-1:1});
+    $('#cList').innerHTML=s.length?s.map(function(e){var n=days(e.d);
+      return '<div class="item"><div class="tx"><b>'+esc(e.n)+'</b><div class="muted small">'+new Date(e.d+'T00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+'</div></div><div style="text-align:right"><b style="font:700 22px var(--display)">'+(n===0?'Сегодня':Math.abs(n))+'</b><div class="muted small">'+(n===0?'':n>0?plural(n)+' осталось':plural(n)+' назад')+'</div></div><button class="x" data-rm="'+e.id+'" aria-label="Удалить">×</button></div>'}).join(''):'<div class="muted">Событий пока нет.</div>';
+  }
+  $('#cForm').addEventListener('submit',function(e){e.preventDefault();ev.push({id:uid(),n:$('#cName').value.trim(),d:$('#cDate').value});store.set('ev',ev);$('#cName').value='';render()});
+  $('#cList').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b){ev=ev.filter(function(x){return x.id!==b.dataset.rm});store.set('ev',ev);render()}});
+  render();
+};
+
+/* ---- привычки ---- */
+inits.habits=function(){
+  var hs=store.get('habits',[]);
+  function key(o){var d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function streak(h){var n=0,o=h.log[key(0)]?0:1;while(h.log[key(o)]){n++;o++}return n}
+  function render(){
+    $('#hList').innerHTML=hs.length?hs.map(function(h){
+      var dots='';for(var i=13;i>=0;i--){var k=key(i);dots+='<button type="button" class="dot'+(h.log[k]?' on':'')+'" data-h="'+h.id+'" data-k="'+k+'" aria-label="'+k+'">'+k.slice(-2)+'</button>'}
+      return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>'+esc(h.n)+'</b><span><span class="muted small">Серия: '+streak(h)+'</span> <button class="x" data-rm="'+h.id+'" aria-label="Удалить">×</button></span></div><div class="dots" style="margin-top:8px">'+dots+'</div></div>'}).join(''):'<div class="muted">Добавь первую привычку.</div>';
+  }
+  $('#hForm').addEventListener('submit',function(e){e.preventDefault();hs.push({id:uid(),n:$('#hName').value.trim(),log:{}});store.set('habits',hs);$('#hName').value='';render()});
+  $('#hList').addEventListener('click',function(e){
+    var r=e.target.closest('[data-rm]');if(r){hs=hs.filter(function(x){return x.id!==r.dataset.rm});store.set('habits',hs);render();return}
+    var b=e.target.closest('[data-h]');if(!b)return;var h=hs.filter(function(x){return x.id===b.dataset.h})[0];
+    if(h.log[b.dataset.k])delete h.log[b.dataset.k];else h.log[b.dataset.k]=1;store.set('habits',hs);render();
+  });
+  render();
+};
+
+/* ---- что выбрать ---- */
+inits.random=function(){
+  function lines(){return $('#pIn').value.split('\n').map(function(s){return s.trim()}).filter(Boolean)}
+  function rnd(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+  $('#pGo').addEventListener('click',function(){var l=lines();$('#pOut').textContent=l.length?l[rnd(l.length)]:'Впиши хотя бы два варианта'});
+  $('#pSh').addEventListener('click',function(){
+    var l=lines();for(var i=l.length-1;i>0;i--){var j=rnd(i+1),t=l[i];l[i]=l[j];l[j]=t}
+    $('#pIn').value=l.join('\n');$('#pOut').textContent=l.length?'1. '+l[0]:'';
+  });
+};
+
+route();
+})();
+})();
+</script>
 </body>
-        </html>
+</html>
