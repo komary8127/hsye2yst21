@@ -168,6 +168,35 @@ td.r,th.r{text-align:right}
 .stat div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
 .stat b{display:block;font:700 22px var(--display)}
 .pw{font:600 18px var(--mono);overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+
+/* movies */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.posters{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:14px}
+.poster{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:block}
+.poster:hover{border-color:var(--accent)}
+.poster img,.poster .noimg{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:var(--panel2)}
+.poster .t{padding:8px 10px;font-size:13px}
+.poster b{display:block;font-size:14px;line-height:1.3}
+.detail{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px}
+.detail img{width:100%;border-radius:10px;display:block}
+@media (max-width:640px){.detail{grid-template-columns:1fr}.detail img{max-width:200px}}
+.season{border-top:1px solid var(--line);padding:6px 0}
+.season summary{cursor:pointer;font-weight:600;padding:6px 0}
+.ep{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:14px}
+.ep input{accent-color:var(--accent);width:17px;height:17px;flex:none}
+.ep span.n{color:var(--muted);min-width:34px;font-variant-numeric:tabular-nums}
+.frame16{aspect-ratio:16/9;width:100%;border:0;border-radius:10px;background:#000;display:block}
+.wrow{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wrow:last-child{border-bottom:0}
+.wrow img{width:44px;height:64px;object-fit:cover;border-radius:6px;background:var(--panel2);flex:none}
+.wrow .tx{flex:1;min-width:0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+a.btn{text-decoration:none;display:inline-block}
+/* trainer */
+.trq{font:700 clamp(40px,10vw,64px)/1.1 var(--display);text-align:center;margin:18px 0 10px;font-variant-numeric:tabular-nums}
+.trfb{min-height:26px;text-align:center;font-weight:600}
+.trfb.ok{color:var(--ok)}.trfb.no{color:var(--bad)}
 footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -411,8 +440,48 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
   </div>
 </section>
 
+
+<!-- КИНО И СЕРИАЛЫ -->
+<section class="view" id="v-movies" hidden>
+  <h2>Кино и сериалы</h2>
+  <p class="lead">Найди сериал: описание, рейтинг, список серий с отметками просмотра и ссылки на официальные площадки. Свободные фильмы из Internet Archive смотрятся прямо здесь.</p>
+  <div class="tabs" id="mTabs">
+    <button class="btn" type="button" data-t="s" aria-pressed="true">Сериалы</button>
+    <button class="btn" type="button" data-t="f" aria-pressed="false">Свободное кино</button>
+    <button class="btn" type="button" data-t="l" aria-pressed="false">Мой список</button>
+  </div>
+  <div id="mv-s">
+    <form id="mvForm" class="row"><input type="search" id="mvQ" placeholder="Название сериала, например Breaking Bad" aria-label="Название сериала" style="flex:1 1 260px" required><button class="btn primary" type="submit">Найти</button></form>
+    <div class="card" id="mvDet" hidden style="margin-top:14px"></div>
+    <div class="posters" id="mvRes"></div>
+  </div>
+  <div id="mv-f" hidden>
+    <form id="mvfForm" class="row"><input type="search" id="mvfQ" placeholder="Название фильма (пусто — популярное)" aria-label="Название фильма" style="flex:1 1 260px"><button class="btn primary" type="submit">Искать</button></form>
+    <p class="muted small">Здесь фильмы, которые выложены в открытый архив archive.org: в основном классика и общественное достояние, без рекламы.</p>
+    <div id="mvPlayer" hidden style="margin-bottom:14px"><iframe class="frame16" id="mvFrame" allowfullscreen allow="fullscreen" title="Плеер"></iframe><div class="row" style="margin-top:8px;justify-content:space-between"><b id="mvFrameT"></b><a class="btn" id="mvFrameL" target="_blank" rel="noopener">Открыть на archive.org</a></div></div>
+    <div class="posters" id="mvFree"></div>
+  </div>
+  <div id="mv-l" hidden><div class="card" id="mvList"></div></div>
+</section>
+
+<!-- ТРЕНАЖЁР -->
+<section class="view" id="v-trainer" hidden>
+  <h2>Тренажёр счёта</h2>
+  <p class="lead">Десять примеров на скорость. Считай в уме и вводи ответ, Enter отправляет.</p>
+  <div class="card" style="max-width:560px">
+    <div class="row">
+      <label class="f">Действие<select id="trOp"><option value="+">Сложение</option><option value="-">Вычитание</option><option value="*">Умножение</option><option value="/">Деление</option><option value="mix" selected>Всё вместе</option></select></label>
+      <label class="f">Сложность<select id="trLv"><option value="1">Лёгкая</option><option value="2" selected>Средняя</option><option value="3">Сложная</option></select></label>
+    </div>
+    <div class="trq" id="trQ">Готов?</div>
+    <form id="trForm" class="row" style="justify-content:center"><input type="number" id="trA" inputmode="numeric" step="any" aria-label="Ответ" style="max-width:200px;font-size:20px;text-align:center" disabled><button class="btn primary" id="trOk" type="submit" disabled>Ответить</button></form>
+    <div class="trfb" id="trFb" aria-live="polite"></div>
+    <div class="row" style="justify-content:space-between;margin-top:10px"><span id="trStat" class="muted small"></span><button class="btn primary" id="trGo" type="button">Начать</button></div>
+  </div>
+</section>
+
 </main>
-<footer><div class="wrap">КРЕБЕВ КОМ · Каналы: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> · Погода: Open-Meteo · Курсы: ЦБ РФ · Знания: Википедия</div></footer>
+<footer><div class="wrap">КРЕБЕВ КОМ · Каналы: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> · Погода: Open-Meteo · Курсы: ЦБ РФ · Знания: Википедия · Сериалы: TVmaze · Свободное кино: Internet Archive</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
 <script>
@@ -445,8 +514,10 @@ function copyText(t,btn){
 var META=[
   ['home','ГЛ','Главная',''],
   ['tv','ТВ','Эфиры ТВ','Каналы онлайн через плеер'],
+  ['movies','Ф','Кино и сериалы','Поиск, серии, где смотреть'],
   ['ai','ИИ','ИИ-помощник','Решает примеры, объясняет темы'],
   ['calc','=','Калькулятор','Выражения, степени, проценты'],
+  ['trainer','5×','Тренажёр счёта','Устный счёт на скорость'],
   ['notes','Зм','Заметки','Пиши и находи по поиску'],
   ['tasks','ДЗ','Дела и домашка','Сроки и предметы'],
   ['focus','25','Фокус-таймер','Помодоро с сигналом'],
@@ -1065,8 +1136,174 @@ inits.tools=function(){
   });
 };
 
+
+/* ================= кино и сериалы ================= */
+inits.movies=function(){
+  var wl=store.get('watch',{}),cur=null,openS={},freeLoaded=false;
+  var ST={want:'Хочу посмотреть',now:'Смотрю',done:'Посмотрел'};
+  function saveWl(){store.set('watch',wl)}
+  function img(u){return u?String(u).replace(/^http:/,'https:'):''}
+  function plain(h){try{return new DOMParser().parseFromString(h||'','text/html').body.textContent.trim()}catch(e){return ''}}
+  function tab(n){
+    $$('#mTabs .btn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===n?'true':'false')});
+    ['s','f','l'].forEach(function(k){$('#mv-'+k).hidden=k!==n});
+    if(n==='l')renderList();
+    if(n==='f'&&!freeLoaded){freeLoaded=true;freeSearch('')}
+  }
+  $('#mTabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b)tab(b.dataset.t)});
+
+  /* сериалы */
+  async function sSearch(q){
+    var box=$('#mvRes');box.innerHTML='<div class="muted">Ищу…</div>';$('#mvDet').hidden=true;
+    try{
+      var a=await (await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q))).json();
+      if(!a.length){box.innerHTML='<div class="muted">Ничего не нашлось. Попробуй название на английском.</div>';return}
+      box.innerHTML=a.slice(0,18).map(function(x){var s=x.show;
+        return '<button class="poster" type="button" data-id="'+s.id+'">'+(s.image?'<img loading="lazy" alt="" src="'+esc(img(s.image.medium))+'">':'<div class="noimg"></div>')+'<div class="t"><b>'+esc(s.name)+'</b><span class="muted">'+(s.premiered?s.premiered.slice(0,4):'')+(s.rating&&s.rating.average?' · ★ '+s.rating.average:'')+'</span></div></button>';
+      }).join('');
+    }catch(e){box.innerHTML='<div class="muted">Не удалось выполнить поиск. Проверь интернет.</div>'}
+  }
+  async function openShow(id){
+    tab('s');var det=$('#mvDet');det.hidden=false;det.innerHTML='<div class="muted">Загружаю…</div>';det.scrollIntoView({behavior:'smooth',block:'start'});
+    try{
+      var s=await (await fetch('https://api.tvmaze.com/shows/'+id+'?embed=episodes')).json();
+      cur={s:s,eps:(s._embedded&&s._embedded.episodes)||[]};openS={};renderDetail();
+    }catch(e){det.innerHTML='Не удалось загрузить сериал.'}
+  }
+  function ensure(){
+    var s=cur.s;
+    if(!wl[s.id])wl[s.id]={id:s.id,name:s.name,img:s.image?img(s.image.medium):'',status:'now',seen:{},total:cur.eps.length};
+    return wl[s.id];
+  }
+  function renderDetail(){
+    var s=cur.s,eps=cur.eps,e=wl[s.id],seen=e?e.seen:{};
+    var site=s.officialSite||(s.network&&s.network.officialSite)||(s.webChannel&&s.webChannel.officialSite)||'';
+    var where=(s.network&&s.network.name)||(s.webChannel&&s.webChannel.name)||'';
+    var bySeason={};eps.forEach(function(x){(bySeason[x.season]=bySeason[x.season]||[]).push(x)});
+    var done=eps.filter(function(x){return seen[x.id]}).length;
+    var seasons=Object.keys(bySeason).map(function(n){
+      var list=bySeason[n];
+      return '<details class="season" data-s="'+n+'"'+(openS[n]?' open':'')+'><summary>Сезон '+n+' · '+list.length+' сер.</summary><div class="btnrow"><button class="btn" type="button" data-all="'+n+'">Отметить весь сезон</button></div>'+
+        list.map(function(x){return '<label class="ep"><input type="checkbox" data-ep="'+x.id+'"'+(seen[x.id]?' checked':'')+'><span class="n">'+(x.number!=null?x.number:'—')+'</span><span>'+esc(x.name||'Серия')+(x.airdate?' <span class="muted small">'+esc(x.airdate)+'</span>':'')+'</span></label>'}).join('')+'</details>';
+    }).join('');
+    $('#mvDet').innerHTML='<div class="detail"><div>'+(s.image?'<img alt="" src="'+esc(img(s.image.original||s.image.medium))+'">':'')+'</div><div>'+
+      '<h3 style="font-size:22px;margin:0 0 4px">'+esc(s.name)+'</h3>'+
+      '<div class="muted small">'+[s.premiered?s.premiered.slice(0,4):'',s.status,(s.genres||[]).join(', '),where,s.language].filter(Boolean).map(esc).join(' · ')+(s.rating&&s.rating.average?' · ★ '+s.rating.average:'')+'</div>'+
+      '<p>'+esc(plain(s.summary)||'Описания пока нет.')+'</p>'+
+      '<div class="row"><label class="f" style="flex:0 1 220px">Мой статус<select id="mvStatus"><option value="">Не в списке</option>'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(e&&e.status===k?' selected':'')+'>'+ST[k]+'</option>'}).join('')+'</select></label>'+
+      '<span class="muted small" id="mvProg" style="align-self:flex-end">Просмотрено: '+done+' из '+eps.length+'</span></div>'+
+      '<h3 style="margin-top:14px">Где смотреть</h3><div class="btnrow">'+
+      (site?'<a class="btn" href="'+esc(site)+'" target="_blank" rel="noopener">Официальный сайт</a>':'')+
+      '<a class="btn" href="https://www.justwatch.com/ru/поиск?q='+encodeURIComponent(s.name)+'" target="_blank" rel="noopener">Легальные площадки (JustWatch)</a>'+
+      '<a class="btn" href="https://www.kinopoisk.ru/index.php?kp_query='+encodeURIComponent(s.name)+'" target="_blank" rel="noopener">Кинопоиск</a></div>'+
+      '</div></div><h3 style="margin-top:16px">Серии</h3>'+(seasons||'<div class="muted">Список серий пока пуст.</div>');
+  }
+  function updProg(){var s=cur.s,e=wl[s.id],n=e?cur.eps.filter(function(x){return e.seen[x.id]}).length:0;$('#mvProg').textContent='Просмотрено: '+n+' из '+cur.eps.length}
+  $('#mvDet').addEventListener('change',function(e){
+    var t=e.target;
+    if(t.id==='mvStatus'){
+      if(!t.value){delete wl[cur.s.id]}else{var w=ensure();w.status=t.value}
+      saveWl();updProg();return;
+    }
+    if(t.dataset.ep){
+      var w2=ensure(),id=t.dataset.ep;if(t.checked)w2.seen[id]=1;else delete w2.seen[id];
+      w2.total=cur.eps.length;saveWl();updProg();$('#mvStatus').value=w2.status;
+    }
+  });
+  $('#mvDet').addEventListener('click',function(e){
+    var b=e.target.closest('[data-all]');if(!b)return;
+    var n=b.dataset.all,w=ensure();
+    cur.eps.filter(function(x){return String(x.season)===n}).forEach(function(x){w.seen[x.id]=1});
+    w.total=cur.eps.length;saveWl();$$('#mvDet details').forEach(function(d){openS[d.dataset.s]=d.open});openS[n]=true;renderDetail();
+  });
+  $('#mvDet').addEventListener('toggle',function(e){var d=e.target;if(d.dataset&&d.dataset.s)openS[d.dataset.s]=d.open},true);
+  $('#mvForm').addEventListener('submit',function(e){e.preventDefault();sSearch($('#mvQ').value.trim())});
+  $('#mvRes').addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b)openShow(b.dataset.id)});
+
+  /* свободное кино */
+  async function freeSearch(q){
+    var box=$('#mvFree');box.innerHTML='<div class="muted">Ищу…</div>';
+    var query=q?'title:('+q.replace(/[()"]/g,' ')+') AND mediatype:(movies)':'collection:(feature_films) AND mediatype:(movies)';
+    var url='https://archive.org/advancedsearch.php?q='+encodeURIComponent(query)+'&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&rows=18&page=1&output=json&sort%5B%5D=downloads+desc';
+    try{
+      var j=await (await fetch(url)).json(),d=(j.response&&j.response.docs)||[];
+      box.innerHTML=d.length?d.map(function(x){
+        return '<button class="poster" type="button" data-fid="'+esc(x.identifier)+'" data-ft="'+esc(x.title||x.identifier)+'"><img loading="lazy" alt="" src="https://archive.org/services/img/'+encodeURIComponent(x.identifier)+'"><div class="t"><b>'+esc(x.title||x.identifier)+'</b><span class="muted">'+esc(x.year||'')+'</span></div></button>';
+      }).join(''):'<div class="muted">Ничего не найдено.</div>';
+    }catch(e){box.innerHTML='<div class="muted">Архив сейчас не отвечает. Попробуй позже.</div>'}
+  }
+  $('#mvfForm').addEventListener('submit',function(e){e.preventDefault();freeSearch($('#mvfQ').value.trim())});
+  $('#mvFree').addEventListener('click',function(e){
+    var b=e.target.closest('[data-fid]');if(!b)return;
+    $('#mvPlayer').hidden=false;$('#mvFrame').src='https://archive.org/embed/'+encodeURIComponent(b.dataset.fid);
+    $('#mvFrameT').textContent=b.dataset.ft;$('#mvFrameL').href='https://archive.org/details/'+encodeURIComponent(b.dataset.fid);
+    $('#mvPlayer').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  /* мой список */
+  function renderList(){
+    var ids=Object.keys(wl),box=$('#mvList');
+    if(!ids.length){box.innerHTML='<div class="muted">Список пуст. Открой сериал и выбери статус.</div>';return}
+    var html='';
+    Object.keys(ST).forEach(function(k){
+      var part=ids.map(function(i){return wl[i]}).filter(function(w){return w.status===k});
+      if(!part.length)return;
+      html+='<h3 style="margin:12px 0 4px">'+ST[k]+'</h3>'+part.map(function(w){
+        var n=Object.keys(w.seen||{}).length;
+        return '<div class="wrow">'+(w.img?'<img alt="" src="'+esc(w.img)+'">':'<img alt="">')+'<div class="tx"><b>'+esc(w.name)+'</b><div class="muted small">Серий отмечено: '+n+(w.total?' из '+w.total:'')+'</div></div><button class="btn" type="button" data-open="'+w.id+'">Открыть</button><button class="x" type="button" data-rm="'+w.id+'" aria-label="Убрать">×</button></div>';
+      }).join('');
+    });
+    box.innerHTML=html;
+  }
+  $('#mvList').addEventListener('click',function(e){
+    var o=e.target.closest('[data-open]');if(o){openShow(o.dataset.open);return}
+    var r=e.target.closest('[data-rm]');if(r){delete wl[r.dataset.rm];saveWl();renderList()}
+  });
+};
+
+/* ================= тренажёр счёта ================= */
+inits.trainer=function(){
+  var N=10,st=null,best=store.get('trBest',{});
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function gen(op,lv){
+    if(op==='mix')op=['+','-','*','/'][rnd(0,3)];
+    var mx=[20,100,1000][lv-1],mr=[[2,5,2,9],[2,9,2,12],[6,15,6,19]][lv-1],a,b;
+    if(op==='+'){a=rnd(2,mx);b=rnd(2,mx);return{q:a+' + '+b,a:a+b}}
+    if(op==='-'){a=rnd(2,mx);b=rnd(1,a);return{q:a+' − '+b,a:a-b}}
+    if(op==='*'){a=rnd(mr[0],mr[1]);b=rnd(mr[2],mr[3]);return{q:a+' × '+b,a:a*b}}
+    b=rnd(mr[0],mr[1]);var r=rnd(mr[2],mr[3]);return{q:(b*r)+' ÷ '+b,a:r};
+  }
+  function key(){return $('#trOp').value+$('#trLv').value}
+  function showBest(){var b=best[key()];$('#trStat').textContent=b?'Рекорд: '+b.t+' с, '+b.ok+'/'+N:'Рекорда пока нет'}
+  function next(){
+    if(st.n>=N){finish();return}
+    st.cur=gen($('#trOp').value,+$('#trLv').value);st.n++;
+    $('#trQ').textContent=st.cur.q+' = ?';$('#trA').value='';$('#trA').focus();
+    $('#trStat').textContent='Пример '+st.n+' из '+N+' · верно: '+st.ok;
+  }
+  function finish(){
+    var t=Math.round((Date.now()-st.t0)/100)/10;
+    $('#trQ').textContent=st.ok+' из '+N;
+    var msg='Время: '+t+' с';var b=best[key()];
+    if(st.ok>=(b?b.ok:0)&&(!b||st.ok>b.ok||t<b.t)){best[key()]={t:t,ok:st.ok};store.set('trBest',best);msg+=' · новый рекорд!'}
+    $('#trFb').className='trfb';$('#trFb').textContent=msg;
+    $('#trA').disabled=true;$('#trOk').disabled=true;$('#trGo').textContent='Ещё раз';st=null;showBest();
+  }
+  $('#trGo').addEventListener('click',function(){
+    st={n:0,ok:0,t0:Date.now(),cur:null};$('#trA').disabled=false;$('#trOk').disabled=false;$('#trFb').textContent='';$('#trGo').textContent='Заново';next();
+  });
+  $('#trForm').addEventListener('submit',function(e){
+    e.preventDefault();if(!st||$('#trA').value==='')return;
+    var ok=parseFloat($('#trA').value)===st.cur.a,fb=$('#trFb');
+    if(ok)st.ok++;
+    fb.className='trfb '+(ok?'ok':'no');fb.textContent=ok?'Верно':'Неверно, правильный ответ: '+st.cur.a;next();
+  });
+  ['trOp','trLv'].forEach(function(id){$('#'+id).addEventListener('change',function(){if(!st)showBest()})});
+  showBest();
+};
+
 route();
 })();
 </script>
 </body>
-</html>
+        </html>
