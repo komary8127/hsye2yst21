@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КРЕБЕВ КОМ — Твой помощник во всём</title>
+<meta name="description" content="Эфиры телеканалов, ИИ-помощник для учёбы без ключей и десяток полезных инструментов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600;700&display=swap">
+<style>
+/* Layout: sticky brand bar with a scrollable section nav, one view at a time, cards on a calm slate ground. */
+:root{
+  --bg:#eceff4; --panel:#ffffff; --panel2:#e3e8f0; --fg:#141a26; --muted:#5b667c; --line:#d3dae5;
+  --accent:#e8452a; --accent-fg:#ffffff; --ok:#1f9d63; --warn:#b97c00; --bad:#d23a3a;
+  --display:'Unbounded','Arial Black',Impact,sans-serif;
+  --body:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1118; --panel:#151b26; --panel2:#1c2432; --fg:#e7ebf3; --muted:#93a0b8; --line:#273044;
+    --accent:#ff6a4d; --accent-fg:#1a0b07; --ok:#41c98a; --warn:#e2b043; --bad:#ff7777; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1118; --panel:#151b26; --panel2:#1c2432; --fg:#e7ebf3; --muted:#93a0b8; --line:#273044;
+  --accent:#ff6a4d; --accent-fg:#1a0b07; --ok:#41c98a; --warn:#e2b043; --bad:#ff7777; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding-block:12px}
+.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1.1}
+.brand b{font:700 18px var(--display);letter-spacing:.02em}
+.brand b i{font-style:normal;color:var(--accent)}
+.brand span{font-size:12px;color:var(--muted);margin-top:3px}
+.spacer{flex:1}
+#themeBtn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:7px 12px;border-radius:8px;color:var(--muted)}
+nav a:hover{background:var(--panel2);color:var(--fg)}
+nav a[aria-current="page"]{background:var(--accent);color:var(--accent-fg)}
+
+main{padding-block:22px 60px}
+.view[hidden]{display:none}
+h2{font:700 24px/1.2 var(--display);margin:0 0 4px;letter-spacing:.01em;text-wrap:balance}
+.lead{margin:0 0 18px;color:var(--muted);max-width:68ch}
+h3{font-size:15px;margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* controls */
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.5;cursor:default}
+input[type=text],input[type=number],input[type=date],input[type=url],input[type=search],select,textarea{
+  width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+textarea{resize:vertical;min-height:90px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0;flex:1 1 140px}
+
+/* home */
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.hero h2{font-size:clamp(26px,5vw,40px)}
+#clock{font:700 clamp(30px,6vw,52px)/1 var(--display);font-variant-numeric:tabular-nums}
+#date{color:var(--muted);text-align:right}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.tile{display:flex;gap:12px;align-items:flex-start;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile:hover{border-color:var(--accent)}
+.mono{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg);font:700 13px var(--display)}
+.tile b{display:block;font-size:15px}
+.tile span.d{font-size:13px;color:var(--muted)}
+
+/* TV */
+.tv{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}
+.player{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.player video{width:100%;height:100%;display:block;background:#000}
+#tvMsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;background:rgba(0,0,0,.55);font-size:15px}
+#tvMsg[hidden]{display:none}
+.tvhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0}
+.tvhead h3{margin:0;font-size:18px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--panel2);color:var(--muted)}
+.chlist{display:flex;flex-direction:column;gap:2px;max-height:min(62vh,560px);overflow:auto;margin-top:10px;padding-right:2px}
+.ch{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:7px 8px;cursor:pointer}
+.ch:hover{background:var(--panel2)}
+.ch[aria-current="true"]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+.ch .lg{flex:none;width:34px;height:34px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font:700 13px var(--display);color:var(--accent)}
+.ch .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.ch .st{flex:none;color:var(--muted);font-size:18px;line-height:1;padding:2px 4px}
+.ch .st.on{color:var(--warn)}
+@media (max-width:900px){.tv{grid-template-columns:1fr}}
+
+/* AI */
+.chat{display:flex;flex-direction:column;height:min(66vh,620px)}
+#msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
+.m{max-width:88%;padding:10px 13px;border-radius:12px;white-space:normal;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--accent);color:var(--accent-fg);border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:var(--panel2);border-bottom-left-radius:4px}
+.m.a pre{margin:6px 0 0;white-space:pre-wrap;font:13.5px/1.5 var(--mono)}
+.m small{display:block;margin-top:6px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.compose{display:flex;gap:8px;align-items:flex-end}
+.compose textarea{min-height:44px;max-height:140px;flex:1}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--panel2)}
+.pill.on{background:var(--ok);color:#06180f}
+progress{width:100%;height:8px;accent-color:var(--accent)}
+
+/* calc */
+#calcIn{font:600 22px var(--mono);text-align:right}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.keys button{padding:12px 0;font-size:16px}
+#calcOut{min-height:34px;font:600 20px var(--mono);text-align:right;color:var(--accent);padding:6px 2px;overflow-wrap:anywhere}
+.hist{display:flex;flex-direction:column;gap:4px;max-height:360px;overflow:auto}
+.hist button{text-align:left;background:transparent;border:0;border-radius:6px;padding:6px 8px;cursor:pointer;font:13px var(--mono)}
+.hist button:hover{background:var(--panel2)}
+
+/* notes / tasks */
+.notes{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
+.nlist{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto;margin-top:10px}
+.nlist button{text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer}
+.nlist button:hover{background:var(--panel2)}
+.nlist button[aria-current="true"]{border-color:var(--accent);background:var(--panel2)}
+.nlist b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#noteText{min-height:50vh}
+@media (max-width:760px){.notes{grid-template-columns:1fr}}
+.task{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.task.done .tx{text-decoration:line-through;color:var(--muted)}
+.task input{width:18px;height:18px;accent-color:var(--accent)}
+.due{font-size:12px;color:var(--muted);white-space:nowrap}
+.due.late{color:var(--bad);font-weight:600}
+.x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;padding:2px 6px}
+.x:hover{color:var(--bad)}
+
+/* focus */
+#timeBig{font:700 clamp(54px,14vw,110px)/1 var(--display);font-variant-numeric:tabular-nums;text-align:center;margin:10px 0}
+.seg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.seg .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+
+/* weather / money */
+.big{font:700 44px/1 var(--display)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:14px}
+.day{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:13px}
+.day b{display:block;font-size:15px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+th{color:var(--muted);font-weight:500;font-size:12px}
+td.r,th.r{text-align:right}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:90px;white-space:pre-wrap;overflow-wrap:anywhere}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stat div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+.stat b{display:block;font:700 22px var(--display)}
+.pw{font:600 18px var(--mono);overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#home" aria-label="КРЕБЕВ КОМ, на главную"><b>КРЕБЕВ<i> КОМ</i></b><span>Твой помощник во всём</span></a>
+      <div class="spacer"></div>
+      <button id="themeBtn" type="button" aria-label="Сменить тему">Тема</button>
+    </div>
+    <nav aria-label="Разделы" id="nav"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ГЛАВНАЯ -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div><h2 id="hello">Привет!</h2><p class="lead" style="margin:6px 0 0">Эфиры, ИИ для учёбы и полезные штуки в одном месте.</p></div>
+    <div><div id="clock">00:00</div><div id="date"></div></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<!-- ТВ -->
+<section class="view" id="v-tv" hidden>
+  <h2>Эфиры ТВ</h2>
+  <p class="lead">Каналы берутся из открытого каталога iptv-org (JSON). Часть эфиров работает не везде: у каких-то есть гео-ограничения, какие-то периодически отключаются.</p>
+  <div class="tv">
+    <div>
+      <div class="player"><video id="tvVideo" controls playsinline></video><div id="tvMsg">Выбери канал справа</div></div>
+      <div class="tvhead">
+        <div><h3 id="tvTitle">Ничего не выбрано</h3><div class="muted small" id="tvMeta"></div></div>
+        <div class="row">
+          <button class="btn" id="tvPrev" type="button">◀</button>
+          <button class="btn" id="tvNext" type="button">▶</button>
+          <button class="btn" id="tvFav" type="button">☆ В избранное</button>
+          <button class="btn" id="tvPip" type="button">Окно</button>
+          <button class="btn" id="tvFs" type="button">На весь экран</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Свой поток (.m3u8)</h3>
+        <div class="row"><input type="url" id="tvCustom" placeholder="https://…/index.m3u8" aria-label="Ссылка на поток" style="flex:1 1 260px"><button class="btn primary" id="tvCustomGo" type="button">Включить</button></div>
+      </div>
+    </div>
+    <aside class="card">
+      <div class="grid" style="gap:8px">
+        <label class="f">Страна<select id="tvCountry"></select></label>
+        <label class="f">Категория<select id="tvCat"></select></label>
+        <input type="search" id="tvSearch" placeholder="Поиск по названию" aria-label="Поиск канала">
+        <label class="row small muted"><input type="checkbox" id="tvFavOnly"> Только избранное</label>
+      </div>
+      <div class="muted small" id="tvStatus" style="margin-top:8px"></div>
+      <div class="chlist" id="tvList"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ИИ -->
+<section class="view" id="v-ai" hidden>
+  <h2>ИИ-помощник</h2>
+  <p class="lead">Без API-ключей. Примеры и уравнения решаются точным решателем с шагами, определения ищутся в Википедии. Для объяснений, сочинений и задач можно включить нейросеть, которая работает прямо у тебя в браузере.</p>
+  <div class="grid g2" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start">
+    <div class="card">
+      <div class="chat">
+        <div id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <div class="compose">
+          <textarea id="aiIn" rows="1" placeholder="Напиши задачу или вопрос…" aria-label="Сообщение"></textarea>
+          <button class="btn primary" id="aiSend" type="button">Отправить</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3 style="margin:0">Режим</h3><span class="pill" id="aiMode">Базовый</span></div>
+        <p class="small muted">Умный режим скачивает модель один раз (1–2 ГБ) и дальше работает офлайн. Нужен компьютер с Chrome или Edge (WebGPU).</p>
+        <label class="f">Модель
+          <select id="aiModel">
+            <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen 2.5 · 1,5B (быстрая)</option>
+            <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">Qwen 2.5 · 3B (умнее, тяжелее)</option>
+            <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 3.2 · 1B (лёгкая)</option>
+          </select>
+        </label>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="aiLoad" type="button">Включить умный режим</button><button class="btn" id="aiClear" type="button">Очистить чат</button></div>
+        <progress id="aiProg" max="1" value="0" hidden style="margin-top:10px"></progress>
+        <div class="small muted" id="aiStat" style="margin-top:6px"></div>
+      </div>
+      <div class="card small muted">
+        <b style="color:var(--fg)">Что умеет базовый режим</b>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li>Выражения: <code>(12+8)*3/4</code>, <code>sqrt(144)</code>, <code>sin(30°)</code></li>
+          <li>Уравнения: линейные, квадратные, а также любые с одним неизвестным численно</li>
+          <li>Проценты: <code>15% от 480</code></li>
+          <li>Определения: «что такое фотосинтез»</li>
+          <li>Перевод: «переведи apple»</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section class="view" id="v-calc" hidden>
+  <h2>Калькулятор</h2>
+  <p class="lead">Печатай выражение целиком. Понимает скобки, степени, корни, проценты, градусы и тригонометрию.</p>
+  <div class="grid g2">
+    <div class="card">
+      <input type="text" id="calcIn" inputmode="text" autocomplete="off" placeholder="2+2*2" aria-label="Выражение">
+      <div id="calcOut" aria-live="polite"></div>
+      <div class="keys" id="keys"></div>
+    </div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">История</h3><button class="btn" id="calcClear" type="button">Очистить</button></div><div class="hist" id="calcHist" style="margin-top:8px"></div></div>
+  </div>
+</section>
+
+<!-- ЗАМЕТКИ -->
+<section class="view" id="v-notes" hidden>
+  <h2>Заметки</h2>
+  <p class="lead">Сохраняются в этом браузере и пишутся автоматически.</p>
+  <div class="notes">
+    <div class="card"><button class="btn primary" id="noteNew" type="button" style="width:100%">Новая заметка</button><input type="search" id="noteSearch" placeholder="Поиск" aria-label="Поиск по заметкам" style="margin-top:8px"><div class="nlist" id="noteList"></div></div>
+    <div class="card"><textarea id="noteText" placeholder="Начни писать…" aria-label="Текст заметки"></textarea><div class="row" style="justify-content:space-between;margin-top:8px"><span class="muted small" id="noteInfo"></span><button class="btn" id="noteDel" type="button">Удалить</button></div></div>
+  </div>
+</section>
+
+<!-- ДЗ -->
+<section class="view" id="v-tasks" hidden>
+  <h2>Дела и домашка</h2>
+  <p class="lead">Задачи со сроком и предметом. Просроченные подсвечиваются.</p>
+  <div class="card">
+    <form id="taskForm" class="row">
+      <label class="f" style="flex:3 1 220px">Что сделать<input type="text" id="taskText" required placeholder="Упражнение 145"></label>
+      <label class="f">Предмет<input type="text" id="taskSubj" placeholder="Алгебра"></label>
+      <label class="f">Срок<input type="date" id="taskDue"></label>
+      <button class="btn primary" type="submit" style="align-self:flex-end">Добавить</button>
+    </form>
+  </div>
+  <div class="card" style="margin-top:14px"><div id="taskList"></div><div class="row small muted" style="justify-content:space-between;margin-top:8px"><span id="taskCount"></span><button class="btn" id="taskClean" type="button">Убрать выполненные</button></div></div>
+</section>
+
+<!-- ФОКУС -->
+<section class="view" id="v-focus" hidden>
+  <h2>Фокус-таймер</h2>
+  <p class="lead">Метод помодоро: работаешь без отвлечений, потом короткий перерыв. По окончании звучит сигнал.</p>
+  <div class="card" style="max-width:640px">
+    <div class="seg" id="fMode">
+      <button class="btn" type="button" data-m="25" aria-pressed="true">Работа</button>
+      <button class="btn" type="button" data-m="5" aria-pressed="false">Перерыв</button>
+      <button class="btn" type="button" data-m="15" aria-pressed="false">Долгий</button>
+    </div>
+    <div id="timeBig" aria-live="off">25:00</div>
+    <div class="seg"><button class="btn primary" id="fGo" type="button">Старт</button><button class="btn" id="fReset" type="button">Сброс</button></div>
+    <p class="muted small" style="text-align:center;margin:12px 0 0">Сегодня завершено сессий: <b id="fCount">0</b></p>
+  </div>
+</section>
+
+<!-- ПОГОДА -->
+<section class="view" id="v-weather" hidden>
+  <h2>Погода</h2>
+  <p class="lead">Данные Open-Meteo. Введи город и получи прогноз на пять дней.</p>
+  <div class="card">
+    <form id="wForm" class="row"><input type="text" id="wCity" placeholder="Город" aria-label="Город" style="flex:1 1 220px" required><button class="btn primary" type="submit">Показать</button></form>
+    <div id="wOut" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- ВАЛЮТЫ -->
+<section class="view" id="v-money" hidden>
+  <h2>Курсы валют</h2>
+  <p class="lead">Официальные курсы Банка России и конвертер.</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="row"><label class="f">Сумма<input type="number" id="mAmt" value="100" step="any"></label></div>
+      <div class="row" style="margin-top:8px"><label class="f">Из<select id="mFrom"></select></label><label class="f">В<select id="mTo"></select></label></div>
+      <div class="big" id="mRes" style="margin-top:16px;font-size:30px"></div>
+      <div class="muted small" id="mDate"></div>
+    </div>
+    <div class="card"><table><thead><tr><th>Валюта</th><th class="r">Курс, ₽</th><th class="r">За день</th></tr></thead><tbody id="mTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ПЕРЕВОДЧИК -->
+<section class="view" id="v-translate" hidden>
+  <h2>Переводчик</h2>
+  <p class="lead">Короткие тексты и слова. Работает через сервис MyMemory без ключа, у него есть дневной лимит.</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="row"><label class="f">Язык оригинала<select id="tFrom"></select></label><label class="f">Перевести на<select id="tTo"></select></label></div>
+      <textarea id="tIn" placeholder="Текст…" aria-label="Текст для перевода" style="margin-top:10px"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="tGo" type="button">Перевести</button><button class="btn" id="tSwap" type="button">⇄ Поменять</button></div>
+    </div>
+    <div class="card"><div class="out" id="tOut" aria-live="polite"></div><div class="row" style="margin-top:10px"><button class="btn" id="tCopy" type="button">Копировать</button></div></div>
+  </div>
+</section>
+
+<!-- ЕДИНИЦЫ -->
+<section class="view" id="v-units" hidden>
+  <h2>Конвертер величин</h2>
+  <p class="lead">Длина, масса, температура, объём, скорость, площадь, время и данные.</p>
+  <div class="card" style="max-width:720px">
+    <div class="row"><label class="f">Величина<select id="uCat"></select></label><label class="f">Значение<input type="number" id="uVal" value="1" step="any"></label></div>
+    <div class="row" style="margin-top:8px"><label class="f">Из<select id="uFrom"></select></label><label class="f">В<select id="uTo"></select></label></div>
+    <div class="big" id="uRes" style="margin-top:16px;font-size:30px;overflow-wrap:anywhere"></div>
+  </div>
+</section>
+
+<!-- ИНСТРУМЕНТЫ -->
+<section class="view" id="v-tools" hidden>
+  <h2>Мелочи</h2>
+  <p class="lead">Пароли, случайные числа и счётчик текста.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Генератор паролей</h3>
+      <label class="f">Длина: <b id="pwLenV">16</b><input type="range" id="pwLen" min="8" max="48" value="16"></label>
+      <div class="row small" style="margin:8px 0"><label><input type="checkbox" id="pwUp" checked> A–Z</label><label><input type="checkbox" id="pwLo" checked> a–z</label><label><input type="checkbox" id="pwDi" checked> 0–9</label><label><input type="checkbox" id="pwSy" checked> !@#</label></div>
+      <div class="pw" id="pwOut" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pwGen" type="button">Сгенерировать</button><button class="btn" id="pwCopy" type="button">Копировать</button></div>
+    </div>
+    <div class="card">
+      <h3>Случайность</h3>
+      <div class="row"><button class="btn" id="rCoin" type="button">Монетка</button><button class="btn" id="rDie" type="button">Кубик</button>
+        <input type="number" id="rMin" value="1" aria-label="От" style="width:80px"><input type="number" id="rMax" value="100" aria-label="До" style="width:80px"><button class="btn" id="rNum" type="button">Число</button></div>
+      <div class="big" id="rOut" style="margin:16px 0 0;min-height:44px;font-size:34px">—</div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Счётчик текста</h3>
+      <textarea id="cIn" placeholder="Вставь текст…" aria-label="Текст"></textarea>
+      <div class="stat" style="margin-top:10px">
+        <div><b id="cCh">0</b><span class="small muted">символов</span></div>
+        <div><b id="cNs">0</b><span class="small muted">без пробелов</span></div>
+        <div><b id="cWd">0</b><span class="small muted">слов</span></div>
+        <div><b id="cSn">0</b><span class="small muted">предложений</span></div>
+        <div><b id="cRd">0</b><span class="small muted">мин чтения</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">КРЕБЕВ КОМ · Каналы: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> · Погода: Open-Meteo · Курсы: ЦБ РФ · Знания: Википедия</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={
+  get:function(k,d){try{var v=localStorage.getItem('kk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem('kk_'+k,JSON.stringify(v))}catch(e){}}
+};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function copyText(t,btn){
+  var done=function(){if(btn){var o=btn.textContent;btn.textContent='Скопировано';setTimeout(function(){btn.textContent=o},1200)}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}
+}
+
+/* ================= тема ================= */
+(function(){
+  var saved=store.get('theme',null);if(saved)document.documentElement.setAttribute('data-theme',saved);
+  $('#themeBtn').addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur)cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);store.set('theme',next);
+  });
+})();
+
+/* ================= разделы и роутер ================= */
+var META=[
+  ['home','ГЛ','Главная',''],
+  ['tv','ТВ','Эфиры ТВ','Каналы онлайн через плеер'],
+  ['ai','ИИ','ИИ-помощник','Решает примеры, объясняет темы'],
+  ['calc','=','Калькулятор','Выражения, степени, проценты'],
+  ['notes','Зм','Заметки','Пиши и находи по поиску'],
+  ['tasks','ДЗ','Дела и домашка','Сроки и предметы'],
+  ['focus','25','Фокус-таймер','Помодоро с сигналом'],
+  ['weather','°C','Погода','Прогноз на 5 дней'],
+  ['money','₽','Курсы валют','ЦБ РФ и конвертер'],
+  ['translate','Aa','Переводчик','Слова и короткие тексты'],
+  ['units','кг','Конвертер величин','Длина, масса, скорость и другое'],
+  ['tools','⚙','Мелочи','Пароли, кубик, счётчик текста']
+];
+(function(){
+  var nav=$('#nav'),tiles=$('#tiles');
+  META.forEach(function(m){
+    var a=document.createElement('a');a.href='#'+m[0];a.textContent=m[2];a.dataset.view=m[0];nav.appendChild(a);
+    if(m[0]!=='home'){var t=document.createElement('a');t.className='tile';t.href='#'+m[0];
+      t.innerHTML='<span class="mono">'+esc(m[1])+'</span><span><b>'+esc(m[2])+'</b><span class="d">'+esc(m[3])+'</span></span>';tiles.appendChild(t);}
+  });
+})();
+var inited={},inits={};
+function route(){
+  var v=location.hash.slice(1);if(!META.some(function(m){return m[0]===v}))v='home';
+  $$('.view').forEach(function(s){s.hidden=s.id!=='v-'+v});
+  $$('#nav a').forEach(function(a){a.setAttribute('aria-current',a.dataset.view===v?'page':'false')});
+  if(v!=='tv')tvPause();
+  if(!inited[v]){inited[v]=true;if(inits[v])inits[v]();}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ================= главная ================= */
+function tickClock(){
+  var d=new Date(),h=d.getHours();
+  $('#clock').textContent=('0'+h).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  $('#date').textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+  $('#hello').textContent=h<5?'Доброй ночи!':h<12?'Доброе утро!':h<18?'Добрый день!':'Добрый вечер!';
+}
+tickClock();setInterval(tickClock,15000);
+
+/* ================= ТВ ================= */
+var CATS={general:'Общие',news:'Новости',sports:'Спорт',movies:'Кино',series:'Сериалы',music:'Музыка',kids:'Детям',animation:'Мультфильмы',documentary:'Документальные',entertainment:'Развлечения',family:'Семейные',education:'Образование',comedy:'Комедия',culture:'Культура',lifestyle:'Стиль жизни',religious:'Религия',science:'Наука',travel:'Путешествия',weather:'Погода',business:'Бизнес',cooking:'Кулинария',outdoor:'Природа',shop:'Шопинг',relax:'Релакс',auto:'Авто',classic:'Классика',legislative:'Парламент',public:'Общественные',interactive:'Интерактив',undefined:'Прочее'};
+var TV={items:[],countries:{},list:[],cur:null,hls:null,timer:0,favs:store.get('favs',[]),shown:150,loaded:false};
+function tvMsg(t){var m=$('#tvMsg');if(t){m.textContent=t;m.hidden=false}else m.hidden=true}
+function tvPause(){var v=$('#tvVideo');if(v&&!v.paused)v.pause()}
+function destroyHls(){clearTimeout(TV.timer);if(TV.hls){try{TV.hls.destroy()}catch(e){}TV.hls=null}}
+function qNum(q){var n=parseInt(q,10);return isNaN(n)?0:n}
+inits.tv=function(){
+  var st=$('#tvStatus');st.textContent='Загружаю каталог каналов…';
+  var base='https://iptv-org.github.io/api/';
+  Promise.all(['channels','streams','countries'].map(function(n){
+    return fetch(base+n+'.json').then(function(r){if(!r.ok)throw new Error(n+': '+r.status);return r.json()});
+  })).then(function(res){
+    var chans={},https=location.protocol==='https:';
+    res[0].forEach(function(c){if(!c.is_nsfw&&!c.closed)chans[c.id]=c});
+    res[2].forEach(function(c){TV.countries[c.code]=c});
+    var by={};
+    res[1].forEach(function(s){
+      if(!s.channel||!chans[s.channel])return;
+      if(s.referrer||s.user_agent)return;
+      if(!/\.m3u8(\?|$)/i.test(s.url))return;
+      if(https&&s.url.indexOf('https:')!==0)return;
+      (by[s.channel]=by[s.channel]||[]).push({url:s.url,q:s.quality||'',labels:s.labels||[]});
+    });
+    TV.items=Object.keys(by).map(function(id){
+      var c=chans[id],ss=by[id].sort(function(a,b){
+        var ga=a.labels.indexOf('Geo-blocked')>=0?1:0,gb=b.labels.indexOf('Geo-blocked')>=0?1:0;
+        return ga-gb||qNum(b.q)-qNum(a.q);
+      });
+      return {id:id,name:c.name,country:c.country,cats:c.categories&&c.categories.length?c.categories:['undefined'],streams:ss};
+    });
+    TV.loaded=true;tvFilters();tvRender();
+  }).catch(function(e){
+    st.textContent='Не удалось загрузить каталог ('+e.message+'). Проверь интернет и открой страницу ещё раз. Свой поток можно включить ниже.';
+  });
+  ['tvCountry','tvCat'].forEach(function(id){$('#'+id).addEventListener('change',function(){TV.shown=150;if(id==='tvCountry')store.set('tvCountry',this.value);tvRender()})});
+  $('#tvSearch').addEventListener('input',function(){TV.shown=150;tvRender()});
+  $('#tvFavOnly').addEventListener('change',function(){TV.shown=150;tvRender()});
+  $('#tvPrev').addEventListener('click',function(){tvStep(-1)});
+  $('#tvNext').addEventListener('click',function(){tvStep(1)});
+  $('#tvFav').addEventListener('click',function(){if(TV.cur)toggleFav(TV.cur.item.id)});
+  $('#tvPip').addEventListener('click',function(){var v=$('#tvVideo');
+    if(document.pictureInPictureEnabled&&v.requestPictureInPicture)v.requestPictureInPicture().catch(function(){});});
+  $('#tvFs').addEventListener('click',function(){var p=$('.player');(p.requestFullscreen||p.webkitRequestFullscreen||function(){}).call(p)});
+  $('#tvCustomGo').addEventListener('click',function(){
+    var u=$('#tvCustom').value.trim();if(!/^https?:\/\//i.test(u)){tvMsg('Вставь ссылку, которая начинается с http(s)://');return}
+    playItem({id:'custom',name:'Свой поток',country:'',cats:[],streams:[{url:u,q:'',labels:[]}]},0);
+  });
+  var v=$('#tvVideo');
+  v.addEventListener('playing',function(){clearTimeout(TV.timer);tvMsg('')});
+  v.addEventListener('waiting',function(){if(!v.paused)tvMsg('Буферизация…')});
+};
+function tvFilters(){
+  var counts={};TV.items.forEach(function(i){counts[i.country]=(counts[i.country]||0)+1});
+  var codes=Object.keys(counts).sort(function(a,b){if(a==='RU')return -1;if(b==='RU')return 1;return counts[b]-counts[a]});
+  var sel=$('#tvCountry'),saved=store.get('tvCountry','RU');if(!counts[saved])saved=codes[0];
+  sel.innerHTML=codes.map(function(c){var k=TV.countries[c];return '<option value="'+esc(c)+'">'+esc((k&&k.flag?k.flag+' ':'')+(k?k.name:c))+' ('+counts[c]+')</option>'}).join('');
+  sel.value=saved;
+  var cs={};TV.items.forEach(function(i){i.cats.forEach(function(c){cs[c]=1})});
+  $('#tvCat').innerHTML='<option value="">Все категории</option>'+Object.keys(cs).sort(function(a,b){return (CATS[a]||a).localeCompare(CATS[b]||b,'ru')}).map(function(c){return '<option value="'+esc(c)+'">'+esc(CATS[c]||c)+'</option>'}).join('');
+}
+function tvRender(){
+  if(!TV.loaded)return;
+  var c=$('#tvCountry').value,cat=$('#tvCat').value,q=$('#tvSearch').value.trim().toLowerCase(),fo=$('#tvFavOnly').checked;
+  TV.list=TV.items.filter(function(i){
+    return i.country===c&&(!cat||i.cats.indexOf(cat)>=0)&&(!q||i.name.toLowerCase().indexOf(q)>=0)&&(!fo||TV.favs.indexOf(i.id)>=0);
+  }).sort(function(a,b){
+    var fa=TV.favs.indexOf(a.id)>=0?0:1,fb=TV.favs.indexOf(b.id)>=0?0:1;return fa-fb||a.name.localeCompare(b.name,'ru');
+  });
+  $('#tvStatus').textContent='Каналов: '+TV.list.length;
+  var box=$('#tvList'),html='';
+  TV.list.slice(0,TV.shown).forEach(function(i,n){
+    var fav=TV.favs.indexOf(i.id)>=0,cur=TV.cur&&TV.cur.item.id===i.id;
+    html+='<button class="ch" type="button" data-n="'+n+'" aria-current="'+(cur?'true':'false')+'"><span class="lg">'+esc(i.name.charAt(0).toUpperCase())+'</span><span class="nm">'+esc(i.name)+'</span>'+(i.streams[0].q?'<span class="badge">'+esc(i.streams[0].q)+'</span>':'')+'<span class="st'+(fav?' on':'')+'" data-fav="'+esc(i.id)+'" role="button" aria-label="Избранное">'+(fav?'★':'☆')+'</span></button>';
+  });
+  if(TV.list.length>TV.shown)html+='<button class="btn" type="button" id="tvMore" style="margin:6px 0">Показать ещё</button>';
+  if(!TV.list.length)html='<div class="muted small" style="padding:10px">Ничего не найдено. Попробуй другую страну или категорию.</div>';
+  box.innerHTML=html;
+}
+$('#tvList').addEventListener('click',function(e){
+  var f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.getAttribute('data-fav'));return}
+  if(e.target.id==='tvMore'){TV.shown+=150;tvRender();return}
+  var b=e.target.closest('.ch');if(b)playItem(TV.list[+b.dataset.n],0);
+});
+function toggleFav(id){
+  var i=TV.favs.indexOf(id);if(i>=0)TV.favs.splice(i,1);else TV.favs.push(id);
+  store.set('favs',TV.favs);tvRender();tvFavBtn();
+}
+function tvFavBtn(){var on=TV.cur&&TV.favs.indexOf(TV.cur.item.id)>=0;$('#tvFav').textContent=on?'★ В избранном':'☆ В избранное'}
+function tvStep(d){
+  if(!TV.list.length)return;var idx=-1;
+  if(TV.cur)idx=TV.list.findIndex(function(i){return i.id===TV.cur.item.id});
+  idx=(idx+d+TV.list.length)%TV.list.length;playItem(TV.list[idx],0);
+}
+function playItem(item,i){
+  var v=$('#tvVideo'),s=item.streams[i];destroyHls();TV.cur={item:item,i:i};
+  $('#tvTitle').textContent=item.name;
+  $('#tvMeta').textContent=(s.q?s.q+' · ':'')+(s.labels.length?s.labels.join(', ')+' · ':'')+'источник '+(i+1)+' из '+item.streams.length;
+  tvFavBtn();tvMsg('Подключаюсь…');
+  $$('#tvList .ch').forEach(function(b,n){b.setAttribute('aria-current',TV.list[n]&&TV.list[n].id===item.id?'true':'false')});
+  var fail=function(){
+    clearTimeout(TV.timer);
+    if(i+1<item.streams.length){tvMsg('Источник не отвечает, пробую запасной…');playItem(item,i+1)}
+    else{destroyHls();tvMsg('Эфир сейчас недоступен. Часто это гео-ограничение или канал временно отключён. Выбери другой.')}
+  };
+  TV.timer=setTimeout(fail,18000);
+  if(window.Hls&&Hls.isSupported()){
+    var h=new Hls({maxBufferLength:20,enableWorker:true});TV.hls=h;
+    h.on(Hls.Events.MANIFEST_PARSED,function(){var p=v.play();if(p&&p.catch)p.catch(function(){tvMsg('Нажми ▶ на плеере, чтобы начать')})});
+    h.on(Hls.Events.ERROR,function(ev,d){if(d&&d.fatal)fail()});
+    h.loadSource(s.url);h.attachMedia(v);
+  }else if(v.canPlayType('application/vnd.apple.mpegurl')){
+    v.src=s.url;v.onerror=fail;var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }else{clearTimeout(TV.timer);tvMsg('Этот браузер не умеет воспроизводить HLS. Попробуй Chrome, Edge или Safari.')}
+}
+
+/* ================= математика ================= */
+var FN={sqrt:Math.sqrt,cbrt:Math.cbrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,tg:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,arctg:Math.atan,ln:Math.log,log:Math.log10,lg:Math.log10,abs:Math.abs,exp:Math.exp,floor:Math.floor,ceil:Math.ceil,round:Math.round};
+var CONST={pi:Math.PI,'π':Math.PI,e:Math.E};
+function normMath(s){
+  s=s.toLowerCase().replace(/[×·∙]/g,'*').replace(/[÷:]/g,'/').replace(/[−–—]/g,'-').replace(/\*\*/g,'^')
+     .replace(/²/g,'^2').replace(/³/g,'^3').replace(/х/g,'x').replace(/,/g,'.')
+     .replace(/√\s*(\d+(?:\.\d+)?|[a-z])/g,'sqrt($1)').replace(/√/g,'sqrt');
+  return s.replace(/\s+/g,' ').trim();
+}
+function tokenize(s){
+  var re=/\s*(\d+\.?\d*|\.\d+|[a-zπ]+|[-+*\/^()%!°])/y,toks=[],m;s=s.trim();re.lastIndex=0;
+  while(re.lastIndex<s.length){
+    m=re.exec(s);
+    if(!m)throw new Error('символ');
+    toks.push(m[1]);
+  }
+  var out=[];
+  toks.forEach(function(t){
+    if(/^[a-zπ]+$/.test(t)&&!FN.hasOwnProperty(t)&&!CONST.hasOwnProperty(t)&&t.length>1){t.split('').forEach(function(ch){out.push(ch)})}
+    else out.push(t);
+  });
+  return out;
+}
+function parseSide(s,vars){
+  var toks=tokenize(s),i=0;
+  function peek(){return toks[i]}
+  function next(){return toks[i++]}
+  function isNum(t){return /^(\d|\.)/.test(t)}
+  function isId(t){return /^[a-zπ]/.test(t)}
+  function expr(){
+    var l=term();
+    while(peek()==='+'||peek()==='-'){var o=next(),r=term(),a=l;l=(function(a,r,o){return o==='+'?function(v){return a(v)+r(v)}:function(v){return a(v)-r(v)}})(a,r,o)}
+    return l;
+  }
+  function term(){
+    var l=unary();
+    for(;;){
+      var p=peek(),r,a=l;
+      if(p==='*'||p==='/'){next();r=unary();l=(function(a,r,p){return p==='*'?function(v){return a(v)*r(v)}:function(v){return a(v)/r(v)}})(a,r,p)}
+      else if(p!==undefined&&(isNum(p)||isId(p)||p==='(')){r=unary();l=(function(a,r){return function(v){return a(v)*r(v)}})(a,r)}
+      else break;
+    }
+    return l;
+  }
+  function unary(){
+    if(peek()==='-'){next();var a=unary();return function(v){return -a(v)}}
+    if(peek()==='+'){next();return unary()}
+    return power();
+  }
+  function power(){
+    var b=post();
+    if(peek()==='^'){next();var e=unary();return function(v){return Math.pow(b(v),e(v))}}
+    return b;
+  }
+  function post(){
+    var a=atom();
+    for(;;){
+      var p=peek();
+      if(p==='!'){next();a=(function(a){return function(v){var n=a(v);if(n<0||n>170||n%1)return NaN;var r=1;for(var k=2;k<=n;k++)r*=k;return r}})(a)}
+      else if(p==='%'){next();a=(function(a){return function(v){return a(v)/100}})(a)}
+      else if(p==='°'){next();a=(function(a){return function(v){return a(v)*Math.PI/180}})(a)}
+      else break;
+    }
+    return a;
+  }
+  function atom(){
+    var t=next();
+    if(t===undefined)throw new Error('конец');
+    if(isNum(t)){var n=parseFloat(t);return function(){return n}}
+    if(t==='('){var e=expr();if(next()!==')')throw new Error('скобка');return e}
+    if(isId(t)){
+      if(FN.hasOwnProperty(t)){
+        var arg=peek()==='('?atom():power();var f=FN[t];
+        return function(v){return f(arg(v))};
+      }
+      if(CONST.hasOwnProperty(t)){var c=CONST[t];return function(){return c}}
+      if(vars.indexOf(t)<0)vars.push(t);
+      return function(v){return v[t]};
+    }
+    throw new Error('токен '+t);
+  }
+  var f=expr();if(i<toks.length)throw new Error('лишнее');return f;
+}
+function fmt(n){
+  if(!isFinite(n))return String(n);
+  var r=Math.round(n*1e8)/1e8,s=String(r);
+  if((Math.abs(r)<1e-6&&r!==0)||Math.abs(r)>=1e15)s=n.toExponential(6).replace(/\.?0+e/,'e');
+  return s.replace('.',',');
+}
+function fracOf(n){
+  if(!isFinite(n)||Math.abs(n%1)<1e-12)return '';
+  for(var d=2;d<=100;d++){var p=Math.round(n*d);if(Math.abs(n-p/d)<1e-9)return p+'/'+d}
+  return '';
+}
+function fmtF(n){var f=fracOf(n);return fmt(n)+(f?' (= '+f+')':'')}
+function evalExpression(str){
+  var vars=[],f=parseSide(normMath(str),vars);
+  if(vars.length)throw new Error('есть неизвестные');
+  return f({});
+}
+function sup(n){return n}
+function solveEquation(str){
+  var s=normMath(str),parts=s.split('=');
+  if(parts.length!==2||!parts[0].trim()||!parts[1].trim())throw new Error('уравнение');
+  var vars=[],L=parseSide(parts[0],vars),R=parseSide(parts[1],vars);
+  if(vars.length>1)throw new Error('несколько неизвестных');
+  var x=vars[0]||'x';
+  var g=function(t){var o={};o[x]=t;return L(o)-R(o)};
+  var c=g(0),g1=g(1),gm=g(-1),a=(g1+gm)/2-c,b=(g1-gm)/2;
+  var poly=[2,3,-2,0.5].every(function(t){var want=a*t*t+b*t+c,got=g(t);return Math.abs(got-want)<=1e-7*(1+Math.abs(got))});
+  var lines=['Уравнение: '+parts[0].trim()+' = '+parts[1].trim()];
+  var roots=[];
+  function check(r){var o={};o[x]=r;return 'Проверка: при '+x+' = '+fmt(r)+' левая часть = '+fmt(L(o))+', правая = '+fmt(R(o))}
+  if(poly&&Math.abs(a)>1e-12){
+    lines.push('Переносим всё влево и приводим к виду a'+x+'² + b'+x+' + c = 0:');
+    lines.push('a = '+fmt(a)+', b = '+fmt(b)+', c = '+fmt(c));
+    var D=b*b-4*a*c;
+    var pn=function(n){return n<0?'('+fmt(n)+')':fmt(n)};
+    lines.push('Дискриминант: D = b² − 4ac = '+pn(b)+'² − 4·'+pn(a)+'·'+pn(c)+' = '+fmt(D));
+    if(Math.abs(D)<1e-12){var r0=-b/(2*a);lines.push('D = 0, корень один: '+x+' = −b / 2a = '+fmtF(r0));roots=[r0]}
+    else if(D>0){
+      var sd=Math.sqrt(D),r1=(-b+sd)/(2*a),r2=(-b-sd)/(2*a);
+      lines.push('D > 0, два корня: '+x+' = (−b ± √D) / 2a, √D = '+fmt(sd));
+      lines.push(x+'₁ = '+fmtF(r1));lines.push(x+'₂ = '+fmtF(r2));roots=[r1,r2];
+    }else{
+      lines.push('D < 0, действительных корней нет.');
+      lines.push('Комплексные: '+x+' = '+fmt(-b/(2*a))+' ± '+fmt(Math.sqrt(-D)/(2*Math.abs(a)))+'·i');
+    }
+    if(roots.length)lines.push(check(roots[0]));
+    if(roots.length===2)lines.push('По теореме Виета: x₁ + x₂ = '+fmt(-b/a)+', x₁·x₂ = '+fmt(c/a));
+  }else if(poly){
+    lines.push('Переносим всё влево и приводим к виду b'+x+' + c = 0: b = '+fmt(b)+', c = '+fmt(c));
+    if(Math.abs(b)<1e-12){lines.push(Math.abs(c)<1e-12?'Получилось 0 = 0: подходит любое число.':'Получилось '+fmt(c)+' = 0, это неверно: решений нет.')}
+    else{lines.push('b'+x+' = −c  →  '+x+' = −c / b = '+fmtF(-c/b));roots=[-c/b];lines.push(check(roots[0]))}
+  }else{
+    lines.push('Это не линейное и не квадратное уравнение, ищу корни численно на отрезке [−100; 100]:');
+    var prev=g(-100),px=-100,found=[];
+    for(var t=-99.99;t<=100.0001&&found.length<10;t+=0.01){
+      var cur=g(t);
+      if(isFinite(prev)&&isFinite(cur)&&prev*cur<=0&&Math.abs(prev-cur)<1e6){
+        var lo=px,hi=t;for(var k=0;k<60;k++){var mid=(lo+hi)/2;if(g(lo)*g(mid)<=0)hi=mid;else lo=mid}
+        var rt=(lo+hi)/2;if(Math.abs(g(rt))<1e-6&&!found.some(function(z){return Math.abs(z-rt)<1e-5}))found.push(rt);
+      }
+      prev=cur;px=t;
+    }
+    if(found.length){found.forEach(function(r,n){lines.push(x+(found.length>1?'₍'+(n+1)+'₎':'')+' ≈ '+fmt(r))});roots=found;lines.push(check(found[0]))}
+    else lines.push('Корней не нашёл. Возможно, их нет или они за пределами отрезка.');
+  }
+  return lines.join('\n');
+}
+function localMath(text){
+  var t=text.toLowerCase().trim();
+  var pm=t.match(/(\d+(?:[.,]\d+)?)\s*%\s*от\s*(\d+(?:[.,]\d+)?)/);
+  if(pm){var p=parseFloat(pm[1].replace(',','.')),n=parseFloat(pm[2].replace(',','.'));
+    return pm[1]+'% от '+pm[2]+':\n'+pm[2]+' · '+pm[1]+' / 100 = '+fmt(n*p/100)}
+  pm=t.match(/сколько\s+процентов\s+(\d+(?:[.,]\d+)?)\s+от\s+(\d+(?:[.,]\d+)?)/);
+  if(pm){var a=parseFloat(pm[1].replace(',','.')),b=parseFloat(pm[2].replace(',','.'));
+    return pm[1]+' от '+pm[2]+':\n'+pm[1]+' / '+pm[2]+' · 100 = '+fmt(a/b*100)+'%'}
+  t=t.replace(/^(пожалуйста[,\s]*)?(посчитай|вычисли|реши|решить|решите|найди|сколько будет|сколько|чему равно|чему равен|упрости)\s*[:\-]?\s*/,'').replace(/[?.]+$/,'').trim();
+  if(!/\d/.test(t))return null;
+  try{
+    if(t.indexOf('=')>=0)return solveEquation(t);
+    var r=evalExpression(t);
+    if(typeof r!=='number'||isNaN(r))return 'Не получилось вычислить: результат не определён (деление на ноль или выход за область определения).';
+    return t+' = '+fmtF(r);
+  }catch(e){return null}
+}
+
+/* ================= ИИ ================= */
+var AI={engine:null,busy:false,hist:store.get('chat',[]),llm:[]};
+function aiFormat(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}
+function aiAdd(role,text,html){
+  var d=document.createElement('div');d.className='m '+(role==='user'?'u':'a');
+  d.innerHTML=html||aiFormat(text);$('#msgs').appendChild(d);$('#msgs').scrollTop=1e9;return d;
+}
+function aiSave(){store.set('chat',AI.hist.slice(-40))}
+function mathBlock(txt){return '<pre>'+esc(txt)+'</pre>'}
+async function wikiSearch(q){
+  var url='https://ru.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch='+encodeURIComponent(q)+'&prop=extracts&exintro=1&explaintext=1&exchars=900';
+  var r=await fetch(url);if(!r.ok)return null;var j=await r.json();
+  var pg=j.query&&Object.keys(j.query.pages).map(function(k){return j.query.pages[k]})[0];
+  if(!pg||!pg.extract)return null;
+  return {title:pg.title,text:pg.extract.trim(),url:'https://ru.wikipedia.org/wiki/'+encodeURIComponent(pg.title.replace(/ /g,'_'))};
+}
+async function translateText(text,from,to){
+  var r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+from+'|'+to);
+  var j=await r.json();if(!j.responseData)throw new Error('нет ответа');return j.responseData.translatedText;
+}
+function llmMessages(text){
+  var sys='Ты дружелюбный помощник школьника и студента по имени Кребев. Отвечай на русском. Объясняй решение по шагам, коротко и понятно, в конце давай чёткий ответ. Если не уверен, так и скажи.';
+  return [{role:'system',content:sys}].concat(AI.llm.slice(-8)).concat([{role:'user',content:text}]);
+}
+async function aiAnswer(text){
+  var lower=text.toLowerCase().trim();
+  var m=localMath(text);
+  if(m){aiAdd('bot','',mathBlock(m)+'<small>Точный решатель</small>');return m}
+  var tr=lower.match(/^(?:переведи|перевод|translate)\s*[:\-]?\s*(.+)$/i);
+  if(tr){
+    var src=text.replace(/^\S+\s*[:\-]?\s*/,'');var cyr=/[а-яё]/i.test(src);
+    try{var o=await translateText(src,cyr?'ru':'en',cyr?'en':'ru');var bot=src+' → '+o;aiAdd('bot',bot);return bot}
+    catch(e){aiAdd('bot','Переводчик сейчас не отвечает. Попробуй раздел «Переводчик» чуть позже.');return ''}
+  }
+  if(AI.engine){
+    var box=aiAdd('bot','Думаю…'),acc='';
+    try{
+      var chunks=await AI.engine.chat.completions.create({messages:llmMessages(text),stream:true,temperature:.4,max_tokens:900});
+      for await(var ch of chunks){var dl=ch.choices&&ch.choices[0]&&ch.choices[0].delta&&ch.choices[0].delta.content;if(dl){acc+=dl;box.innerHTML=aiFormat(acc);$('#msgs').scrollTop=1e9}}
+      AI.llm.push({role:'user',content:text},{role:'assistant',content:acc});
+      return acc||'';
+    }catch(e){box.innerHTML=aiFormat('Нейросеть споткнулась: '+e.message);return ''}
+  }
+  var q=text.replace(/^(что такое|кто такой|кто такая|кто такие|расскажи(?: мне)?(?: про| о)?|объясни(?: мне)?|определение|что значит|что за)\s*/i,'').replace(/[?!.]+$/,'').trim();
+  var knowing=/^(что такое|кто такой|кто такая|кто такие|расскажи|объясни|определение|что значит|что за)/i.test(lower)||q.split(/\s+/).length<=3;
+  if(knowing&&q){
+    try{
+      var w=await wikiSearch(q);
+      if(w){aiAdd('bot','',aiFormat(w.title+'\n\n'+w.text)+'<small>Источник: <a href="'+esc(w.url)+'" target="_blank" rel="noopener">Википедия</a></small>');return w.title+': '+w.text}
+    }catch(e){}
+  }
+  var fb='В базовом режиме я решаю примеры и уравнения, ищу определения в Википедии и перевожу слова. На этот вопрос лучше ответит нейросеть: включи «Умный режим» справа, ключ не нужен.';
+  aiAdd('bot',fb);return fb;
+}
+async function aiSend(text){
+  text=(text||'').trim();if(!text||AI.busy)return;
+  AI.busy=true;$('#aiSend').disabled=true;
+  aiAdd('user',text);AI.hist.push({r:'u',t:text});
+  var bot='';try{bot=await aiAnswer(text)}finally{AI.busy=false;$('#aiSend').disabled=false}
+  AI.hist.push({r:'a',t:bot||''});aiSave();
+}
+async function loadLLM(){
+  var st=$('#aiStat'),pr=$('#aiProg'),btn=$('#aiLoad');
+  if(!navigator.gpu){st.textContent='Этот браузер не поддерживает WebGPU. Открой сайт в Chrome или Edge на компьютере.';return}
+  btn.disabled=true;pr.hidden=false;pr.value=0;st.textContent='Подключаю движок…';
+  try{
+    var web=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm');
+    AI.engine=await web.CreateMLCEngine($('#aiModel').value,{initProgressCallback:function(p){pr.value=p.progress||0;st.textContent=p.text||''}});
+    pr.hidden=true;st.textContent='Готово. Нейросеть работает прямо в твоём браузере.';
+    var pill=$('#aiMode');pill.textContent='Умный';pill.classList.add('on');btn.textContent='Умный режим включён';
+  }catch(e){
+    AI.engine=null;btn.disabled=false;pr.hidden=true;
+    st.textContent='Не удалось запустить модель: '+(e&&e.message?e.message:e)+'. Базовый режим продолжает работать.';
+  }
+}
+inits.ai=function(){
+  var chips=['2x² − 5x + 2 = 0','Сколько будет 15% от 480','Что такое фотосинтез','sin(30°) + sqrt(81)','Переведи apple','3x + 7 = 22'];
+  $('#chips').innerHTML=chips.map(function(c){return '<button type="button" class="chip">'+esc(c)+'</button>'}).join('');
+  $('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b)aiSend(b.textContent)});
+  if(!AI.hist.length){aiAdd('bot','Привет! Я помощник Кребев. Присылай примеры, уравнения или вопросы по учёбе. Решение покажу по шагам.')}
+  else AI.hist.forEach(function(h){h.r==='u'?aiAdd('user',h.t):(h.t&&aiAdd('bot','',/\n/.test(h.t)&&/=|D =/.test(h.t)?mathBlock(h.t):aiFormat(h.t)))});
+  $('#aiSend').addEventListener('click',function(){var i=$('#aiIn');var t=i.value;i.value='';aiSend(t)});
+  $('#aiIn').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#aiSend').click()}});
+  $('#aiLoad').addEventListener('click',loadLLM);
+  $('#aiClear').addEventListener('click',function(){AI.hist=[];AI.llm=[];aiSave();$('#msgs').innerHTML='';aiAdd('bot','Чат очищен. О чём поговорим?')});
+};
+
+/* ================= калькулятор ================= */
+inits.calc=function(){
+  var hist=store.get('calc',[]),inp=$('#calcIn'),out=$('#calcOut');
+  var keys=['(',')','^','sqrt(','C','7','8','9','/','⌫','4','5','6','*','%','1','2','3','-','π','0','.','sin(','+','='];
+  $('#keys').innerHTML=keys.map(function(k){return '<button class="btn'+(k==='='?' primary':'')+'" type="button" data-k="'+esc(k)+'">'+esc(k==='*'?'×':k==='/'?'÷':k)+'</button>'}).join('');
+  function renderHist(){
+    $('#calcHist').innerHTML=hist.length?hist.slice().reverse().map(function(h,i){return '<button type="button" data-i="'+(hist.length-1-i)+'">'+esc(h[0])+' = '+esc(h[1])+'</button>'}).join(''):'<div class="muted small">Пока пусто</div>';
+  }
+  function live(){
+    var t=inp.value.trim();if(!t){out.textContent='';return}
+    try{var r=evalExpression(t);out.textContent=isNaN(r)?'':'= '+fmt(r)}catch(e){out.textContent=''}
+  }
+  function commit(){
+    var t=inp.value.trim();if(!t)return;
+    try{var r=evalExpression(t);if(isNaN(r))throw 0;hist.push([t,fmt(r)]);hist=hist.slice(-50);store.set('calc',hist);inp.value=fmt(r).replace(',','.');out.textContent='= '+fmt(r);renderHist()}
+    catch(e){out.textContent='Не могу вычислить'}
+  }
+  $('#keys').addEventListener('click',function(e){
+    var b=e.target.closest('[data-k]');if(!b)return;var k=b.dataset.k;
+    if(k==='C'){inp.value='';out.textContent=''}else if(k==='⌫')inp.value=inp.value.slice(0,-1);else if(k==='=')commit();else inp.value+=k;
+    inp.focus();live();
+  });
+  inp.addEventListener('input',live);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')commit()});
+  $('#calcHist').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b){inp.value=hist[+b.dataset.i][0];live();inp.focus()}});
+  $('#calcClear').addEventListener('click',function(){hist=[];store.set('calc',hist);renderHist()});
+  renderHist();
+};
+
+/* ================= заметки ================= */
+inits.notes=function(){
+  var notes=store.get('notes',[]),cur=null;
+  var ta=$('#noteText');
+  function title(n){var l=(n.text||'').split('\n')[0].trim();return l||'Без названия'}
+  function renderList(){
+    var q=$('#noteSearch').value.trim().toLowerCase();
+    var list=notes.filter(function(n){return !q||n.text.toLowerCase().indexOf(q)>=0}).sort(function(a,b){return b.ts-a.ts});
+    $('#noteList').innerHTML=list.length?list.map(function(n){return '<button type="button" data-id="'+n.id+'" aria-current="'+(cur&&cur.id===n.id?'true':'false')+'"><b>'+esc(title(n))+'</b><span class="muted small">'+new Date(n.ts).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</span></button>'}).join(''):'<div class="muted small" style="padding:6px">Заметок нет</div>';
+  }
+  function open(n){cur=n;ta.value=n?n.text:'';ta.disabled=!n;$('#noteInfo').textContent=n?'Сохраняется автоматически':'Выбери или создай заметку';renderList()}
+  $('#noteNew').addEventListener('click',function(){var n={id:uid(),text:'',ts:Date.now()};notes.push(n);store.set('notes',notes);open(n);ta.focus()});
+  $('#noteList').addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b)open(notes.filter(function(n){return n.id===b.dataset.id})[0])});
+  ta.addEventListener('input',function(){if(!cur)return;cur.text=ta.value;cur.ts=Date.now();store.set('notes',notes);renderList()});
+  $('#noteSearch').addEventListener('input',renderList);
+  $('#noteDel').addEventListener('click',function(){if(!cur)return;notes=notes.filter(function(n){return n!==cur});store.set('notes',notes);open(null)});
+  open(notes.length?notes.slice().sort(function(a,b){return b.ts-a.ts})[0]:null);
+};
+
+/* ================= дела ================= */
+inits.tasks=function(){
+  var tasks=store.get('tasks',[]);
+  function save(){store.set('tasks',tasks)}
+  function render(){
+    var today=new Date().toISOString().slice(0,10);
+    var s=tasks.slice().sort(function(a,b){return (a.done-b.done)||((a.due||'9999')<(b.due||'9999')?-1:1)});
+    $('#taskList').innerHTML=s.length?s.map(function(t){
+      var late=!t.done&&t.due&&t.due<today;
+      return '<div class="task'+(t.done?' done':'')+'"><input type="checkbox" data-id="'+t.id+'" aria-label="Выполнено"'+(t.done?' checked':'')+'><div class="tx"><b>'+esc(t.text)+'</b>'+(t.subj?' <span class="badge">'+esc(t.subj)+'</span>':'')+'</div>'+(t.due?'<span class="due'+(late?' late':'')+'">'+new Date(t.due+'T00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+(late?' · просрочено':'')+'</span>':'')+'<button class="x" type="button" data-del="'+t.id+'" aria-label="Удалить">×</button></div>';
+    }).join(''):'<div class="muted" style="padding:8px 4px">Задач пока нет. Добавь первую.</div>';
+    var left=tasks.filter(function(t){return !t.done}).length;
+    $('#taskCount').textContent='Осталось: '+left+' из '+tasks.length;
+  }
+  $('#taskForm').addEventListener('submit',function(e){e.preventDefault();
+    tasks.push({id:uid(),text:$('#taskText').value.trim(),subj:$('#taskSubj').value.trim(),due:$('#taskDue').value,done:false});
+    $('#taskText').value='';save();render()});
+  $('#taskList').addEventListener('click',function(e){
+    var c=e.target.closest('[data-id]');if(c){var t=tasks.filter(function(x){return x.id===c.dataset.id})[0];if(t){t.done=c.checked;save();render()}return}
+    var d=e.target.closest('[data-del]');if(d){tasks=tasks.filter(function(x){return x.id!==d.dataset.del});save();render()}
+  });
+  $('#taskClean').addEventListener('click',function(){tasks=tasks.filter(function(t){return !t.done});save();render()});
+  render();
+};
+
+/* ================= фокус ================= */
+inits.focus=function(){
+  var mins=25,left=25*60,end=0,run=false,iv=0,day=new Date().toDateString();
+  var cnt=store.get('focus',{d:day,n:0});if(cnt.d!==day)cnt={d:day,n:0};
+  $('#fCount').textContent=cnt.n;
+  function show(){var s=Math.max(0,Math.round(left));var t=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);$('#timeBig').textContent=t;if(run)document.title=t+' · КРЕБЕВ КОМ'}
+  function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(function(d){var o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.2);o.connect(g);g.connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.22)})}catch(e){}}
+  function stop(){run=false;clearInterval(iv);$('#fGo').textContent='Старт';document.title='КРЕБЕВ КОМ — Твой помощник во всём'}
+  function tick(){
+    left=(end-Date.now())/1000;
+    if(left<=0){left=0;stop();show();beep();if(mins===25){cnt.n++;store.set('focus',cnt);$('#fCount').textContent=cnt.n}return}
+    show();
+  }
+  $('#fGo').addEventListener('click',function(){
+    if(run){stop();return}
+    run=true;end=Date.now()+left*1000;$('#fGo').textContent='Пауза';clearInterval(iv);iv=setInterval(tick,250);tick();
+  });
+  $('#fReset').addEventListener('click',function(){stop();left=mins*60;show()});
+  $('#fMode').addEventListener('click',function(e){
+    var b=e.target.closest('[data-m]');if(!b)return;stop();mins=+b.dataset.m;left=mins*60;
+    $$('#fMode .btn').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});show();
+  });
+  show();
+};
+
+/* ================= погода ================= */
+var WMO=function(c){
+  if(c===0)return 'Ясно';if(c===1)return 'Почти ясно';if(c===2)return 'Переменная облачность';if(c===3)return 'Пасмурно';
+  if(c===45||c===48)return 'Туман';if(c>=51&&c<=57)return 'Морось';if(c>=61&&c<=67)return 'Дождь';
+  if(c>=71&&c<=77)return 'Снег';if(c>=80&&c<=82)return 'Ливень';if(c===85||c===86)return 'Снегопад';if(c>=95)return 'Гроза';return '—';
+};
+async function showWeather(city){
+  var out=$('#wOut');out.innerHTML='<span class="muted">Загружаю…</span>';
+  try{
+    var g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=ru&name='+encodeURIComponent(city))).json();
+    if(!g.results||!g.results.length){out.innerHTML='Город не найден. Проверь название.';return}
+    var p=g.results[0];
+    var w=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5')).json();
+    var c=w.current,d=w.daily;store.set('city',city);
+    var days=d.time.map(function(t,i){return '<div class="day"><b>'+new Date(t+'T00:00').toLocaleDateString('ru-RU',{weekday:'short',day:'numeric'})+'</b>'+WMO(d.weather_code[i])+'<br>'+Math.round(d.temperature_2m_max[i])+'° / '+Math.round(d.temperature_2m_min[i])+'°</div>'}).join('');
+    out.innerHTML='<div class="row" style="gap:18px"><div class="big">'+Math.round(c.temperature_2m)+'°</div><div><b>'+esc(p.name)+(p.country?', '+esc(p.country):'')+'</b><br>'+WMO(c.weather_code)+' · ощущается как '+Math.round(c.apparent_temperature)+'° · ветер '+Math.round(c.wind_speed_10m)+' км/ч</div></div><div class="days">'+days+'</div>';
+  }catch(e){out.innerHTML='Не удалось получить погоду. Проверь интернет.'}
+}
+inits.weather=function(){
+  var city=store.get('city','Москва');$('#wCity').value=city;
+  $('#wForm').addEventListener('submit',function(e){e.preventDefault();showWeather($('#wCity').value.trim())});
+  showWeather(city);
+};
+
+/* ================= валюты ================= */
+inits.money=function(){
+  var R={RUB:{v:1,n:'Российский рубль',p:1}};
+  fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function(r){return r.json()}).then(function(j){
+    Object.keys(j.Valute).forEach(function(k){var x=j.Valute[k];R[k]={v:x.Value/x.Nominal,n:x.Name,p:x.Previous/x.Nominal}});
+    var codes=Object.keys(R);
+    var opt=codes.map(function(c){return '<option value="'+c+'">'+c+' · '+esc(R[c].n)+'</option>'}).join('');
+    $('#mFrom').innerHTML=opt;$('#mTo').innerHTML=opt;$('#mFrom').value='USD';$('#mTo').value='RUB';
+    var top=['USD','EUR','CNY','GBP','TRY','KZT','BYN','JPY','CHF','UAH'].filter(function(c){return R[c]});
+    $('#mTable').innerHTML=top.map(function(c){var d=R[c].v-R[c].p;return '<tr><td><b>'+c+'</b> <span class="muted small">'+esc(R[c].n)+'</span></td><td class="r">'+R[c].v.toFixed(2).replace('.',',')+'</td><td class="r '+(d>=0?'up':'dn')+'">'+(d>=0?'▲ ':'▼ ')+Math.abs(d).toFixed(2).replace('.',',')+'</td></tr>'}).join('');
+    $('#mDate').textContent='Курс на '+new Date(j.Date).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+    function calc(){var a=parseFloat($('#mAmt').value)||0,f=R[$('#mFrom').value],t=R[$('#mTo').value];$('#mRes').textContent=(a*f.v/t.v).toLocaleString('ru-RU',{maximumFractionDigits:4})+' '+$('#mTo').value}
+    ['mAmt','mFrom','mTo'].forEach(function(id){$('#'+id).addEventListener('input',calc)});calc();
+  }).catch(function(){$('#mDate').textContent='Не удалось загрузить курсы. Проверь интернет.'});
+};
+
+/* ================= переводчик ================= */
+inits.translate=function(){
+  var L=[['ru','Русский'],['en','Английский'],['de','Немецкий'],['fr','Французский'],['es','Испанский'],['it','Итальянский'],['tr','Турецкий'],['uk','Украинский'],['zh','Китайский'],['ja','Японский']];
+  var opt=L.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join('');
+  $('#tFrom').innerHTML=opt;$('#tTo').innerHTML=opt;$('#tFrom').value='ru';$('#tTo').value='en';
+  $('#tGo').addEventListener('click',async function(){
+    var t=$('#tIn').value.trim();if(!t)return;$('#tOut').textContent='Перевожу…';
+    try{$('#tOut').textContent=await translateText(t.slice(0,480),$('#tFrom').value,$('#tTo').value)}
+    catch(e){$('#tOut').textContent='Сервис перевода не ответил. Попробуй позже.'}
+  });
+  $('#tSwap').addEventListener('click',function(){var a=$('#tFrom').value;$('#tFrom').value=$('#tTo').value;$('#tTo').value=a;var o=$('#tOut').textContent;if(o&&o!=='Перевожу…'){$('#tIn').value=o;$('#tOut').textContent=''}});
+  $('#tCopy').addEventListener('click',function(){copyText($('#tOut').textContent,this)});
+};
+
+/* ================= единицы ================= */
+inits.units=function(){
+  var U={
+    'Длина':{b:'м',u:{'мм':.001,'см':.01,'м':1,'км':1000,'дюйм':.0254,'фут':.3048,'миля':1609.344}},
+    'Масса':{b:'кг',u:{'г':.001,'кг':1,'т':1000,'фунт':.45359237,'унция':.028349523}},
+    'Объём':{b:'л',u:{'мл':.001,'л':1,'м³':1000,'галлон (США)':3.785411784,'чашка (США)':.2365882365}},
+    'Скорость':{b:'м/с',u:{'м/с':1,'км/ч':1/3.6,'миль/ч':.44704,'узел':.514444}},
+    'Площадь':{b:'м²',u:{'см²':1e-4,'м²':1,'га':1e4,'км²':1e6,'акр':4046.8564224}},
+    'Время':{b:'с',u:{'сек':1,'мин':60,'час':3600,'сутки':86400,'неделя':604800}},
+    'Данные':{b:'Б',u:{'Б':1,'КБ':1024,'МБ':1048576,'ГБ':1073741824,'ТБ':1099511627776}},
+    'Температура':{t:1,u:{'°C':1,'°F':1,'K':1}}
+  };
+  $('#uCat').innerHTML=Object.keys(U).map(function(k){return '<option>'+k+'</option>'}).join('');
+  function fill(){var us=Object.keys(U[$('#uCat').value].u),o=us.map(function(u){return '<option>'+esc(u)+'</option>'}).join('');$('#uFrom').innerHTML=o;$('#uTo').innerHTML=o;$('#uTo').selectedIndex=Math.min(1,us.length-1);calc()}
+  function calc(){
+    var cat=U[$('#uCat').value],v=parseFloat($('#uVal').value),f=$('#uFrom').value,t=$('#uTo').value,r;
+    if(isNaN(v)){$('#uRes').textContent='';return}
+    if(cat.t){var c=f==='°C'?v:f==='°F'?(v-32)*5/9:v-273.15;r=t==='°C'?c:t==='°F'?c*9/5+32:c+273.15}
+    else r=v*cat.u[f]/cat.u[t];
+    $('#uRes').textContent=r.toLocaleString('ru-RU',{maximumSignificantDigits:10})+' '+t;
+  }
+  $('#uCat').addEventListener('change',fill);
+  ['uVal','uFrom','uTo'].forEach(function(id){$('#'+id).addEventListener('input',calc)});
+  fill();
+};
+
+/* ================= мелочи ================= */
+inits.tools=function(){
+  function rnd(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+  function gen(){
+    var sets=[['pwUp','ABCDEFGHJKLMNPQRSTUVWXYZ'],['pwLo','abcdefghijkmnopqrstuvwxyz'],['pwDi','23456789'],['pwSy','!@#$%^&*-_=+?']];
+    var pool='',req=[];
+    sets.forEach(function(s){if($('#'+s[0]).checked){pool+=s[1];req.push(s[1])}});
+    if(!pool){$('#pwOut').textContent='Выбери хотя бы один набор символов';return}
+    var n=+$('#pwLen').value,out=req.map(function(s){return s[rnd(s.length)]});
+    while(out.length<n)out.push(pool[rnd(pool.length)]);
+    for(var i=out.length-1;i>0;i--){var j=rnd(i+1),t=out[i];out[i]=out[j];out[j]=t}
+    $('#pwOut').textContent=out.slice(0,n).join('');
+  }
+  $('#pwLen').addEventListener('input',function(){$('#pwLenV').textContent=this.value;gen()});
+  ['pwUp','pwLo','pwDi','pwSy'].forEach(function(id){$('#'+id).addEventListener('change',gen)});
+  $('#pwGen').addEventListener('click',gen);
+  $('#pwCopy').addEventListener('click',function(){copyText($('#pwOut').textContent,this)});
+  gen();
+  $('#rCoin').addEventListener('click',function(){$('#rOut').textContent=rnd(2)?'Орёл':'Решка'});
+  $('#rDie').addEventListener('click',function(){$('#rOut').textContent=String(1+rnd(6))});
+  $('#rNum').addEventListener('click',function(){
+    var a=Math.floor(+$('#rMin').value),b=Math.floor(+$('#rMax').value);if(a>b){var t=a;a=b;b=t}
+    $('#rOut').textContent=String(a+rnd(b-a+1));
+  });
+  $('#cIn').addEventListener('input',function(){
+    var t=this.value,w=(t.match(/[A-Za-zА-Яа-яЁё0-9'-]+/g)||[]).length;
+    $('#cCh').textContent=t.length;$('#cNs').textContent=t.replace(/\s/g,'').length;$('#cWd').textContent=w;
+    $('#cSn').textContent=(t.match(/[^.!?]+[.!?]+/g)||(t.trim()?[t]:[])).length;
+    $('#cRd').textContent=w?Math.max(1,Math.round(w/180)):0;
+  });
+};
+
+route();
+})();
+</script>
+</body>
+</html>
